@@ -861,3 +861,26 @@ details.card > summary::-webkit-details-marker { display: none; }
 .sport-finish-confirm .input{font-size:17px}
 .sport-setup-error p{margin:0 0 10px}
 .sport-setup-error .btn{white-space:normal;text-align:center;border:1px solid currentColor}
+
+/* 45/4 — بطاقة تمارين المقاومة بوزن الجسم والإطالات: لا تعدّل التصميم الأساسي. */
+.routine-list { margin: 10px 0; text-align: start; }
+.routine-head { align-items: start; gap: 10px; }
+.routine-note { font-size: 12.5px; margin-top: 5px; line-height: 1.65; }
+.routine-tiles { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+.routine-tile { border: 1px solid var(--line); border-radius: 16px; padding: 11px; background: var(--surface); min-width: 0; }
+.routine-done { border-color: var(--cold); }
+.routine-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.routine-image { display: flex; align-items: center; justify-content: center; border-radius: 12px; width: 94px; height: 86px; background: var(--cold-soft); color: var(--cold-ink); overflow: hidden; flex: none; }
+.routine-image img { width: 100%; height: 100%; object-fit: cover; }
+.routine-image svg { width: 60px; height: 60px; }
+.routine-copy { min-width: 0; display: flex; flex-direction: column; gap: 3px; line-height: 1.5; }
+.routine-copy b { font-size: 15px; }
+.routine-copy small, .routine-copy .muted { font-size: 12px; }
+.routine-copy .tag { align-self: flex-start; margin-top: 3px; font-size: 12px; }
+.routine-how { font-size: 13.5px; line-height: 1.85; margin: 8px 0 9px; }
+.routine-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.routine-actions .btn { min-height: 38px; padding-inline: 10px; }
+.routine-video { margin-top: 10px; }
+.routine-progress { height: 5px; width: 100%; border-radius: 5px; overflow: hidden; background: var(--line); margin-top: 10px; }
+.routine-progress span { display: block; height: 100%; background: var(--cold); transition: width 180ms ease; }
+@media (max-width: 380px) { .routine-image { width: 80px; height: 80px; } .routine-copy b { font-size: 14px; } }

@@ -1,8 +1,6 @@
 import { useMemo, useState } from 'react';
 import { DAY_BY_ID, EXTRA_BY_ID, WEIGHT_HINT } from '../data/program';
 import { MACHINES, exercisePoolFor, type MachineId } from '../data/machines';
-import { stretchesForDay, type StretchGuide } from '../data/stretches';
-import { RESISTANCE_BY_DAY } from '../data/resistance';
 import {
   acceptInterstitial,
   alternativesFor,
@@ -25,6 +23,7 @@ import { Clock, CheckMark, Sheet, Stepper } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { Illustration } from '../components/Illustration';
 import { ExerciseVideoGuide } from '../components/ExerciseVideoGuide';
+import { RoutineList } from '../components/RoutineList';
 import { Ring } from '../components/Ring';
 import { beep, vibrate } from '../lib/feedback';
 import { kgLabel, mmss, minutesLabel } from '../lib/format';
@@ -282,19 +281,17 @@ export function TimedStage({ live, stage, now, title, hint }: { live: LiveSessio
     : stage.kind === 'stretch'
       ? { ar: 'الإطالة', en: 'Stretching' }
       : stage.kind === 'timed'
-        ? { ar: stage.key === 'resistance' ? 'مقاومة اليوم · 5 دقائق' : title, en: '' }
+        ? { ar: stage.key === 'resistance' ? 'مقاومة بوزن الجسم' : title, en: '' }
         : mixedCardio
           ? { ar: 'كارديو متنوع', en: 'Mixed Cardio' }
           : machineName(stage.machineId);
-  const stretchGuides = stage.kind === 'stretch' ? stretchesForDay(live.day) : [];
-  const [stretchGuide, setStretchGuide] = useState<StretchGuide | null>(null);
-  const [resistanceGuide, setResistanceGuide] = useState<string | null>(null);
+  
 
   return (
     <div className="stack live-stage">
       <section className="card center timed">
         <Illustration id={stage.kind === 'stretch' ? 'stretch' : illId(seg?.station ?? stage.machineId)} className="sm timed-ill" />
-        <div className="eyebrow">{stage.key === 'warmup' ? 'التسخين' : stage.kind === 'cardio' ? 'الكارديو' : stage.kind === 'stretch' ? 'الإطالة' : stage.key === 'resistance' ? 'مقاومة بالمطاط' : 'جلسة إضافية'}</div>
+        <div className="eyebrow">{stage.key === 'warmup' ? 'التسخين' : stage.kind === 'cardio' ? 'الكارديو' : stage.kind === 'stretch' ? 'الإطالة' : stage.key === 'resistance' ? 'مقاومة بوزن الجسم' : 'جلسة إضافية'}</div>
         <h2 className="mname" style={{ marginTop: 2 }}>{name.ar}</h2>
         {name.en && <div className="en muted mname-en">{name.en}</div>}
         <div className="timed-ring">
@@ -342,67 +339,8 @@ export function TimedStage({ live, stage, now, title, hint }: { live: LiveSessio
         </section>
       )}
 
-      {stage.key === 'resistance' && live.day && (
-        <section className="card">
-          <div className="row-between" style={{marginBottom:10}}>
-            <div><div className="eyebrow">تمارين المقاومة</div><div className="card-title">3 تمارين · 5 دقائق</div></div>
-            <span className="tag tag-cold">ضمن 45 دقيقة</span>
-          </div>
-          <div className="note-box cold resistance-intro" style={{marginBottom:12}}>خفيف وبتحكم، ولا تصل إلى الإنهاك. الخمس دقائق مقترحة، ويمكنك إكمال الحديد بوقتك.</div>
-          <div className="resistance-list">
-            {RESISTANCE_BY_DAY[live.day].map((item, i) => {
-              const drill = MACHINES[item.machineId];
-              return <div className="resistance-step" key={item.machineId}>
-                <Illustration id={drill.illustration} className="sm" label={drill.ar} />
-                <div className="grow"><div className="t">{i+1}. {drill.ar}</div><div className="s">{drill.muscles} · 1:40 دقيقة</div><div className="s">{drill.steps[0]}</div></div>
-                <button type="button" className="icon-btn" aria-label={`شرح ${drill.ar}`} onClick={() => setResistanceGuide(item.machineId)}><Icon name="play" size={18}/></button>
-              </div>;
-            })}
-          </div>
-        </section>
-      )}
-      <ExerciseVideoGuide machine={resistanceGuide ? MACHINES[resistanceGuide] : null} onClose={() => setResistanceGuide(null)} />
-
-      {stretchGuides.length > 0 && (
-        <section className="card stretch-library-card">
-          <div className="row-between" style={{ marginBottom: 10 }}>
-            <div>
-              <div className="eyebrow">شرح الإطالات</div>
-              <div className="card-title">4 إطالات واضحة · اضغط أي واحدة</div>
-            </div>
-            <span className="tag tag-cold">فيديو داخل 45/4</span>
-          </div>
-          <div className="stretch-guide-grid">
-            {stretchGuides.map((g, i) => (
-              <button type="button" className="stretch-guide-card" key={g.id} onClick={() => setStretchGuide(g)}>
-                <span className="stretch-guide-num num">{i + 1}</span>
-                <span className="stretch-guide-copy"><b>{g.ar}</b><small>{g.target} · {g.hold}</small></span>
-                <Icon name="play" size={18} />
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {stretchGuide && (
-        <Sheet open={!!stretchGuide} onClose={() => setStretchGuide(null)} title={stretchGuide.ar}>
-          <div className="stretch-detail-head"><b>{stretchGuide.en}</b><span>{stretchGuide.hold}</span></div>
-          <div className="muted" style={{ marginBottom: 10 }}>يستهدف: {stretchGuide.target}</div>
-          <ol className="steps">
-            {stretchGuide.steps.map((step, i) => <li key={i}><span className="n num">{i + 1}</span><span>{step}</span></li>)}
-          </ol>
-          <div className="note-box hot" style={{ marginTop: 12 }}><b>تنبيه:</b> {stretchGuide.warning}</div>
-          <div className="exercise-guide-frame" style={{ marginTop: 14 }}>
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${stretchGuide.youtubeId}?playsinline=1&rel=0`}
-              title={stretchGuide.videoTitle}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-          </div>
-          <p className="muted" style={{ fontSize: 13.5, marginTop: 10 }}>الفيديو من مدرب/مدربين رجال، ويُعرض داخل الموقع حتى لا تضطر للبحث كل مرة.</p>
-        </Sheet>
-      )}
+      {stage.key === 'resistance' && live.day && <RoutineList kind="resistance" day={live.day} sessionId={live.id} />}
+      {stage.kind === 'stretch' && live.day && <RoutineList kind="stretch" day={live.day} sessionId={live.id} />}
 
     </div>
   );

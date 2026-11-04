@@ -1,9 +1,10 @@
 /**
  * 45/4 — برنامج موحّد لجميع أعضاء الفريق.
  * السبت Upper A · الأحد Lower A · الثلاثاء Upper B · الأربعاء Lower B.
- * الجلسة الأساسية: 7 دقائق إحماء + 17 أجهزة حديد + 5 مقاومة مطاط + 11 كارديو + 5 إطالة = 45 دقيقة.
+ * الجلسة الأساسية: 7 دقائق إحماء + 17 أجهزة حديد + 5 مقاومة بوزن الجسم + 11 كارديو + 5 إطالة = 45 دقيقة.
  */
 import type { MachineId } from './machines';
+import { routinesForDay } from './routines';
 
 export type DayId = 1 | 2 | 3 | 4;
 export type PhaseId = 'adapt' | 'build' | 'firm';
@@ -72,8 +73,8 @@ export interface DayDef {
 
 const UPPER_WARMUP = '0–4 د مشي سريع على مضمار النادي · 4–6 د: 30ث هرولة + 30ث مشي × مرتين · 6–7 د دوائر بالذراعين وتحريك الكتفين.';
 const LOWER_WARMUP = '0–4 د مشي سريع على مضمار النادي · 4–6 د: 30ث هرولة + 30ث مشي × مرتين · 6–7 د Leg Swings خفيفة.';
-const UPPER_STRETCH = '5 دقائق: صدر 30ث لكل جهة · Cross-body للكتف 30ث لكل جهة · ترايسبس 20–30ث لكل جهة · Child’s Pose 30ث، ثم كرر الصدر والكتف في الوقت المتبقي.';
-const LOWER_STRETCH = '5 دقائق: Quad 30ث لكل رجل · Calf 30ث لكل رجل · Figure 4 مدة 30ث لكل جهة · Forward Fold نحو 30ث، ثم كرر بلطف في الوقت المتبقي.';
+const UPPER_STRETCH = 'إطالتان مريحتان للجزء العلوي حسب بطاقات جلسة اليوم؛ لا تتجاوز حد الألم.';
+const LOWER_STRETCH = 'إطالتان مريحتان للأرجل أو الجذع حسب بطاقات جلسة اليوم؛ لا تتجاوز حد الألم.';
 
 export let DAYS: DayDef[] = [
   {
@@ -268,22 +269,13 @@ export function buildWarmupSegments(dayId: DayId, minutes = SESSION_STRUCTURE.wa
 }
 
 export function buildStretchSegments(dayId: DayId, minutes = SESSION_STRUCTURE.stretch): CardioSegment[] {
-  const upper = dayId === 1 || dayId === 3;
-  const base: CardioSegment[] = upper
-    ? [
-        { kind: 'steady', seconds: 60, label: 'إطالة الصدر', hint: '30 ثانية لكل جهة: الذراع على قائم/جدار وافتح صدرك بعيدًا عنه تدريجيًا.' },
-        { kind: 'steady', seconds: 60, label: 'Cross-body للكتف', hint: '30 ثانية لكل جهة: قرّب الذراع أمام الصدر بلطف.' },
-        { kind: 'steady', seconds: 50, label: 'إطالة الترايسبس', hint: '20–30 ثانية لكل جهة: المرفق خلف الرأس واضغط بلطف.' },
-        { kind: 'calm', seconds: 30, label: 'Child’s Pose', hint: 'ارجع بالورك للخلف ومد يديك أمامك.' },
-        { kind: 'steady', seconds: 100, label: 'كرر الصدر والكتف', hint: 'استخدم الوقت المتبقي لتكرار إطالة الصدر والكتف بهدوء.' },
-      ]
-    : [
-        { kind: 'steady', seconds: 60, label: 'Quad Stretch', hint: '30 ثانية لكل رجل: الكعب نحو المؤخرة مع دفع الحوض قليلًا للأمام.' },
-        { kind: 'steady', seconds: 60, label: 'Calf Stretch', hint: '30 ثانية لكل رجل: الكعب الخلفي على الأرض ومل للأمام.' },
-        { kind: 'steady', seconds: 60, label: 'Figure 4', hint: '30 ثانية لكل جهة: الكاحل فوق الركبة وقرب الرجلين نحو الصدر.' },
-        { kind: 'calm', seconds: 30, label: 'Forward Fold', hint: 'انحنِ من الورك بصورة مريحة دون إجبار نفسك للوصول للأرض.' },
-        { kind: 'steady', seconds: 90, label: 'كرر الإطالات', hint: 'كرر بلطف ما تحتاجه من Quad وCalf وFigure 4 في الوقت المتبقي.' },
-      ];
+  // Each session has exactly two stretches chosen for its existing target muscles.
+  const base: CardioSegment[] = routinesForDay('stretch', dayId).map(item => ({
+    kind: 'calm' as const,
+    seconds: 150,
+    label: item.ar,
+    hint: `${item.dose} · ${item.how}`,
+  }));
   return scaleSegments(base, minutes);
 }
 
