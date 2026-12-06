@@ -31,6 +31,20 @@ describe('week', () => {
     expect(suggestedDay(weekInfo([mk(W, 2)], W))).toBe(1);
     expect(suggestedDay(weekInfo([mk(W, 1), mk(W, 2), mk(W, 3), mk(W, 4)], W))).toBeNull();
   });
+  it('الأسبوع الجديد يكمل من حيث توقف الأسبوع السابق', () => {
+    const N = '2026-09-20'; // الأسبوع التالي
+    const prev3 = [mk(W, 1), mk('2026-09-15', 2), mk('2026-09-17', 3)];
+    expect(suggestedDay(weekInfo(prev3, N), prev3)).toBe(4);
+    const thenDay4 = [...prev3, mk(N, 4)];
+    expect(suggestedDay(weekInfo(thenDay4, N), thenDay4)).toBe(1);
+    const thenDay1 = [...thenDay4, mk('2026-09-22', 1)];
+    expect(suggestedDay(weekInfo(thenDay1, N), thenDay1)).toBe(2);
+    const full = [mk(W, 1), mk(W, 2), mk(W, 3), mk('2026-09-17', 4)];
+    expect(suggestedDay(weekInfo(full, N), full)).toBe(1);
+    const extraOnly = [mk(W, 1), mk('2026-09-15', 2), mk('2026-09-16', null, 'extra')];
+    expect(suggestedDay(weekInfo(extraOnly, N), extraOnly)).toBe(3);
+    expect(suggestedDay(weekInfo([], N), [])).toBe(1);
+  });
   it('الأسبوع الجديد يبدأ من 0 ولا يمسّ السجل', () => {
     const all = [mk(W, 1), mk('2026-09-14', 2)];
     expect(weekInfo(all, '2026-09-20').count).toBe(0);

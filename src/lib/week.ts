@@ -64,8 +64,23 @@ export function attendanceWeekInfo(visits: GymVisit[], weekStart: string): Atten
   return { weekStart, weekEnd, visits: inWeek, dates, count, complete: count >= WEEKLY_GOAL };
 }
 
-/** اليوم المقترح: أصغر يوم لم يُنجَز هذا الأسبوع، أو null إذا اكتملت الأيام الأربعة */
-export function suggestedDay(info: WeekInfo): DayId | null {
+/**
+ * اليوم المقترح:
+ * - أثناء الأسبوع: أصغر يوم لم يُنجَز هذا الأسبوع.
+ * - في بداية أسبوع جديد لم يُسجَّل فيه شيء: يُكمل من بعد آخر يوم أُنجز في الأسابيع السابقة،
+ *   فمن توقف عند اليوم 3 يبدأ أسبوعه التالي باليوم 4 ثم 1 ثم 2 ثم 3.
+ * - null إذا اكتملت الأيام الأربعة.
+ */
+export function suggestedDay(info: WeekInfo, sessions: Session[] = []): DayId | null {
+  if (info.doneDays.size === 0 && info.counted.length === 0) {
+    const last = sessions
+      .filter((s) => isCounted(s) && s.workout_day && s.date < info.weekStart)
+      .sort((a, b) => b.started_at.localeCompare(a.started_at))[0];
+    if (last?.workout_day) {
+      const idx = DAYS.findIndex((d) => d.id === last.workout_day);
+      if (idx >= 0) return DAYS[(idx + 1) % DAYS.length].id;
+    }
+  }
   for (const d of DAYS) if (!info.doneDays.has(d.id)) return d.id;
   return null;
 }

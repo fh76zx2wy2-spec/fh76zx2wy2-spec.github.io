@@ -36,7 +36,7 @@ export function useDerived() {
     const attendanceInfo = attendanceWeekInfo(db?.visits ?? [], curWeekStart);
     const position = programPosition(settings, sessions, today);
     const trainedToday = sessions.some((s) => s.date === today && isCounted(s));
-    const suggested = suggestedDay(info);
+    const suggested = suggestedDay(info, sessions);
     const advice = dayAdvice(today, info, trainedToday, weekStartDay);
     const stats = computeStats(sessions, today, weekStartDay);
     return { db, settings, sessions, today, weekStartDay, curWeekStart, info, attendanceInfo, position, trainedToday, suggested, advice, stats };
