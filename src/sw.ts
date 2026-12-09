@@ -9,6 +9,7 @@ declare const self: ServiceWorkerGlobalScope & {
 };
 
 const CASE_REGISTER_PATH = /^\/case-register(?:\/|$)/;
+const TRIP_PATH = /^\/rihla-12a20b93(?:\/|$)/;
 
 // كل كاشات 45/4 تحمل prefix واضحًا ولا تُستخدم ككاش عام لباقي github.io.
 setCacheNameDetails({ prefix: '45-4', precache: 'precache', runtime: 'runtime', suffix: 'v1' });
@@ -24,7 +25,7 @@ cleanupOutdatedCaches();
 // Non-navigation requests under that path do not match any registered runtime route either.
 registerRoute(
   new NavigationRoute(createHandlerBoundToURL('/index.html'), {
-    denylist: [/^\/api\//, CASE_REGISTER_PATH],
+    denylist: [/^\/api\//, CASE_REGISTER_PATH, TRIP_PATH],
   }),
 );
 

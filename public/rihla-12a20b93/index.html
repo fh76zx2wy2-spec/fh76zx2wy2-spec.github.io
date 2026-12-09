@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أماكني في الشرقية والبحرين</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="رحلتي">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f3ee">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<style>
+@font-face{font-family:"Thmanyah Sans";src:url(/fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Thmanyah Sans";src:url(/fonts/thmanyahsans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Thmanyah Sans";src:url(/fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+</style>
+<style>
+/* VOICE everyday: a personal guide, calm and orderly
+   IDEA a pocket survey map of the Gulf coast with range rings around home
+   PICTURE dots for every saved place, rings at 5/10/20/40 km from Braira
+   COLOUR sand ground, Gulf teal ink, one colour per kind of place
+   TYPE IBM Plex Sans Arabic 700 + 400
+   LAYOUT title, map band, controls, cards; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#faf7f0,#0f1a1d);--ink:light-dark(#10292e,#e8efed);--mute:light-dark(#5c6f72,#9fb2b2);--line:light-dark(#e3dccb,#24363a);--card:light-dark(#fff,#15252a);--sea:light-dark(#d5ebee,#132f36);--land:light-dark(#f3ecdc,#1a2a2c);--home:#0e7c86;--r:#d9534f;--c:#8a5a33;--m:#1f8a5b;--s:#c2477f;--f:#2f6fb5;--u:#a38a4a;--p:#7b868a;--o:#6b5bb5;--n:#c27c0e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Thmanyah Sans",Tahoma,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding-block:28px 14px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 6px;font-weight:700;letter-spacing:0}
+.sub{color:var(--mute);margin:0;font-size:15px}
+</style>
+<header class="wrap">
+<div class="seg regs" id="regs"><button data-r="east">المنطقة الشرقية</button><button data-r="bh">البحرين</button></div>
+<h1 id="ttl">أماكني في المنطقة الشرقية</h1>
+<p class="sub" id="sub">من قائمة «أماكن أريد زيارتها» — المسافات تقريبية بخط مستقيم من بريرا الدمام</p>
+</header>
+<style>.regs{margin-bottom:16px}.regs button{font-weight:500;padding-inline:18px}</style>
+
+<style>
+.mapbox{background:var(--sea);border-block:1px solid var(--line)}
+.fig{position:relative;height:clamp(300px,46vw,420px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px "Thmanyah Sans",Tahoma,sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:4px;fill:var(--mute)}
+.dot{cursor:pointer;transition:r .15s}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 0 12px;font-size:13px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+</style>
+<section class="mapbox">
+<div class="wrap">
+<div class="fig" id="fig"><svg id="map" role="img" aria-label="خريطة الأماكن حول بريرا الدمام"></svg></div>
+<div class="legend" id="legend"></div>
+</div>
+</section>
+
+<style>
+.controls{padding-block:18px 6px;display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip b{font-weight:500;color:var(--mute);font-size:13px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] b{color:inherit;opacity:.75}
+.chip:focus-visible,.seg button:focus-visible,#q:focus-visible,a:focus-visible{outline:2px solid var(--home);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:8px 14px;min-height:42px;cursor:pointer}
+.seg button+button{border-inline-start:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--home);color:#fff}
+#q{font:inherit;font-size:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 12px;min-height:44px;flex:1 1 220px}
+.me{font:inherit;font-size:15px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--home);background:var(--card);color:var(--home);border-radius:10px;padding:8px 14px;min-height:42px;cursor:pointer;font-weight:500}
+.me[aria-pressed=true]{background:var(--home);color:#fff}
+.pick{display:grid;gap:6px;flex:1 1 100%;font-size:14px;color:var(--mute)}.pick[hidden]{display:none}
+.pk-h{margin:0;color:var(--ink);font-size:14px}.pk-steps{margin:0;padding-inline-start:20px;line-height:1.7}.pk-row{display:flex;gap:8px}
+#pickLoc{font:inherit;font-size:16px;flex:1;border:1px solid var(--home);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 12px;min-height:44px;text-align:left}
+#pickGo{font:inherit;font-size:15px;border:0;background:var(--home);color:#fff;border-radius:10px;padding:0 18px;min-height:44px;cursor:pointer;font-weight:500}
+#pickSel{font:inherit;font-size:16px;border:1px solid var(--home);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 12px;min-height:44px;width:100%}
+.me[aria-busy=true]{opacity:.7;cursor:progress}
+.lab{font-size:14px;color:var(--mute);margin-inline-end:4px}
+#subs:empty{display:none}
+</style>
+<section class="wrap controls">
+<div class="row" id="cats"></div>
+<div class="row" id="subs"></div>
+<div class="row">
+<button class="me" id="me" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>الأقرب إلى موقعي</span></button>
+<div class="pick" id="pick" hidden>
+<p class="pk-h">تعذّر تحديد موقعك. فعّل الموقع لسفاري من: الإعدادات ← الخصوصية والأمان ← خدمات الموقع ← مواقع Safari، ثم أعد المحاولة. أو أعطها موقعك بإحدى طريقتين:</p>
+<label for="pickLoc"><b>١. الصق إحداثيات موقعك</b></label>
+<ol class="pk-steps"><li>افتح خرائط Google واضغط مطولًا على النقطة الزرقاء (مكانك).</li><li>تظهر الإحداثيات في خانة البحث أعلى الشاشة، اضغط عليها وانسخها.</li><li>ارجع هنا والصقها ثم اضغط «اعتمد».</li></ol>
+<div class="pk-row"><input id="pickLoc" type="text" inputmode="text" dir="ltr" placeholder="26.4701, 50.1238" autocomplete="off"><button id="pickGo" type="button">اعتمد</button></div>
+<label for="pickSel"><b>٢. أو اختر المكان الذي أنت عنده الآن</b></label><select id="pickSel"></select></div>
+<span class="lab">الترتيب</span>
+<div class="seg" id="sort">
+<button data-v="type">حسب النوع</button><button data-v="near">الأقرب</button><button data-v="far">الأبعد</button><button data-v="rate">الأعلى تقييمًا</button><button data-v="city">حسب المدينة</button>
+</div>
+<div class="seg" id="src"><button data-v="all">الكل</button><button data-v="mine">قائمتي</button><button data-v="sug">مقترحات Claude</button></div>
+<div class="seg" id="vis"><button data-v="todo">لم أزره</button><button data-v="done" id="doneBtn">زرته</button><button data-v="all">الكل</button><button data-v="del" id="delBtn">المحذوفات</button></div>
+<input id="q" type="search" placeholder="ابحث باسم المكان أو الحي" aria-label="بحث">
+</div>
+</section>
+
+<style>
+main{padding-bottom:48px}
+h2{font-size:20px;margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+h2 small{font-size:14px;color:var(--mute);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;transition:box-shadow .2s,border-color .2s}
+.card.hi{border-color:var(--home);box-shadow:0 0 0 2px var(--home)}
+.nm{font-weight:700;font-size:17px;line-height:1.35}
+.km{grid-row:span 2;text-align:left;white-space:nowrap;font-weight:700;font-size:20px;color:var(--home);align-self:start}
+.km small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+.meta{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.tag i{width:9px;height:9px;border-radius:50%}
+.acts{grid-column:1/-1;display:flex;gap:8px;margin-top:6px}
+.acts a{font-size:14px;text-decoration:none;color:var(--home);border:1px solid var(--line);border-radius:8px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.acts a:hover{background:var(--sea)}
+.empty{color:var(--mute);padding:24px 0}
+.chk{font:inherit;font-size:14px;margin-inline-start:auto;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chk span{width:16px;height:16px;border:1.5px solid currentColor;border-radius:4px;display:inline-grid;place-items:center;font-size:12px;line-height:1}
+.chk[aria-pressed=true]{background:var(--m);border-color:var(--m);color:#fff}
+.del{font:inherit;font-size:14px;border:1px solid var(--line);background:none;color:var(--mute);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+.del:hover{color:var(--r);border-color:var(--r)}
+.del.res{color:var(--home);border-color:var(--home);margin-inline-start:auto}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 14px;display:flex;gap:14px;align-items:center;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.2);z-index:9}
+.toast button{font:inherit;background:none;border:0;color:#7fd3da;font-weight:700;cursor:pointer;min-height:36px}
+.card.done{background:color-mix(in srgb,var(--card) 70%,var(--bg))}
+.card.done .nm{text-decoration:line-through;text-decoration-thickness:1px;color:var(--mute)}
+.prog{font-size:14px;color:var(--mute);margin:0}
+.prog b{color:var(--m);font-weight:700}
+.sug{background:color-mix(in srgb,var(--n) 14%,transparent);color:light-dark(#7a4d05,#f0c27a);border-radius:6px;padding:1px 8px;font-weight:500;white-space:nowrap}
+.sug small{font-weight:400;opacity:.8}
+.best{grid-column:1/-1;font-size:14px;line-height:1.6;background:color-mix(in srgb,var(--home) 8%,transparent);border-radius:8px;padding:6px 10px;margin-top:4px}
+.best b{color:var(--home)}
+.rate{color:var(--ink);font-weight:500;white-space:nowrap}
+.rate small{font-weight:400;color:var(--mute)}
+.card.sg{border-style:dashed;border-color:var(--n)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:4px 0 0}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:22px;height:14px;border-radius:4px;border:1.5px solid var(--line);background:var(--card)}
+.key i.d{border-style:dashed;border-color:var(--n)}
+.note{font-size:13px;color:var(--mute);margin-top:28px;line-height:1.7}
+</style>
+<p class="wrap key" id="key"><span><i></i>بطاقة بإطار عادي: من قائمتك في Google Maps</span><span><i class="d"></i>بطاقة بإطار متقطّع: مقترح من Claude، ليس في قائمتك</span></p>
+<p class="wrap prog" id="prog"></p>
+<main class="wrap" id="list"></main>
+<p class="wrap note" id="note"></p>
+
+<script>
+{
+const CATS={r:['مطاعم','var(--r)'],c:['مقاهٍ وشاي','var(--c)'],m:['مساجد وجوامع','var(--m)'],s:['حلويات ومخابز','var(--s)'],f:['ترفيه وإقامة','var(--f)'],o:['متاجر ومعالم','var(--o)'],u:['غير مصنّف','var(--u)'],p:['مواقع مثبّتة','var(--p)']};
+// [name, cat, sub, city, hood, lat, lng, ftid]
+const EAST=[
+['شمشاد','r','إيراني','الخبر','الحزام الذهبي',26.31812,50.20259,'0x3e49e90012998855:0xf7b7323f137d7a8c',4.5,3647,'الكتف، الفتة، سلطة التين'],
+['مطعم جَريد','r','عربي','الخبر','طريق الملك خالد',26.18446,50.18505,'0x3e49c50041660dd5:0xf6e189c0935c0513',4.6,9288,'الجريش، المرقوق، الدجاج المحمّر'],
+['FISH & CHIPS','r','سمك وبحري','الخبر','شارع الأمير سعد',26.29794,50.21932,'0x3e49e9004a4f44c3:0xcd0085ce2daf2776',4.6,5856,'السمك والبطاطس، سلطة السيزر، روبيان جوز الهند'],
+['بيرقن Burg’n','r','برجر','الخبر','الكورنيش',26.30316,50.22369,'0x3e49e933ac034a53:0x8ad78f886b9b9b55',4.7,16148,'برجر الكمأة، بطاطس الكمأة، السماش دبل'],
+['Nice Bun','r','برجر','الخبر','الراكة الجنوبية',26.34388,50.20427,'0x3e49e95531b06173:0xbd6c0bdec8c2a4f0',4.3,3263,'برجر NBB، البطاطس المتبّلة، كرات الجبن'],
+['برجر سايت','r','برجر','الدمام','حي الشاطئ – أقرب فرع',26.46415,50.12158,'0x3e49fbb059fec8f9:0x841b82a6a229fd6f',4.4,5174,'برجر الواقيو، برجر الشرمب، بطاطس البريسكت',0,'0x3e49e7d3036f97f7:0xd592227a3f8a8039'],
+['THE PEAK','r','برجر','الدمام','الندى – أقرب فرع',26.37136,50.08964,'0x3e49e380605357f9:0x2c1d1650b3347c5e',4.3,1137,'البرجر المشوي، برجر اللحم، الستربس',0,'0x3e49e7d05b94d8ff:0x7fdbf065b63643f5'],
+['مطاعم أبو هلال','r','فطور','الدمام','المزروعية – أقرب فرع',26.44036,50.12458,'0x3e49fb936dfb415b:0xa104d5bef440b84f',4.6,778,'المعصوب، المطبّق، العريكة بالقشطة',0,'0x3e49e83a5f52b4a9:0x27f1c132fc0ebd0e'],
+['مسمكة الفريج للمأكولات البحرية','r','سمك وبحري','الدمام','الجامعيين',26.38361,50.10348,'0x3e49e4a64d690e33:0x9de45e020b8f5156',4.1,2717,'الربيان، السمك المشوي، الصيادية'],
+['النوخذة الشرقي للأكلات البحرية','r','سمك وبحري','الدمام','المزروعية – أقرب فرع',26.43661,50.13002,'0x3e49fb0f0f0f7ac3:0x8dabb3deaa6f51a1',4.0,2167,'السمك المشوي، البرياني، الكنعد',0,'0x3e49fe80b45c9407:0x1acb19deb4ca3332'],
+['دروازة الصيّاد البحري','r','سمك وبحري','الدمام','',26.45672,50.09248,'0x3e49fc0e696e7d0d:0x550c0ed244c602a',4.0,9923,'السمك المشوي، الصيادية، الكنعد'],
+['بوفية عمر ١','r','فطور','الدمام','القادسية',26.42172,50.07308,'0x3e49fcf6e54a2393:0xcc8a67441f7a05fe',4.3,4564,'البيض، الكبدة بالجبن، الشكشوكة'],
+['محمصة سويل','c','محمصة','الخبر','الكورنيش',26.31336,50.22373,'0x3e49e97ef227c6f5:0xaf7e88fc7190e757',4.5,1933,'الفلات وايت، الكروسان، التيراميسو'],
+['مقهى ومحمصة شرق','c','محمصة','الخبر','الكورنيش',26.31161,50.223,'0x3e49e91561f88a4b:0x6db2096975ed1e56',4.5,8779,'محاصيل الـV60، التشيز كيك، قرص عقيلي'],
+['أنديز ANDES Coffee Roasters','c','محمصة','الخبر','الخبر الشمالية',26.29777,50.21902,'0x3e49e9166a004fe1:0x26f004d11a00ec00',4.6,3201,'الأفوقاتو، الفلات وايت، الـV60'],
+['مقهى أبو سيف','c','شاي','الخبر','العليا',26.30009,50.19316,'0x3e49e74fd7e4b195:0xf96b029e743e0f7b',4.3,1757,'شاي بالحبق، شاي بالنعناع، الكرك'],
+['شاي بخار','c','شاي','الدمام','الفيصلية – أقرب فرع',26.39342,50.07214,'0x3e49fccf0732e425:0x7bfd96218f8223b5',4.3,1568,'شاي بالنعناع، شاي بالحبق، شاي الرمان',0,'0x3e49e865cdedb1a9:0x4e07eb6bc1bf8556'],
+['جامع أنس بن مالك','m','','الخبر','العقربية',26.30002,50.19621,'0x3e49e865a93477ef:0x556b03dc598e1c6a',4.8,329],
+['مسجد التقوى (التميمي)','m','','الخبر','الحزام الأخضر',26.30956,50.20612,'0x3e49e85fa3df2919:0x38df99941d734435',4.9,666],
+['جامع إبراهيم العجمي','m','','الخبر','العليا',26.29843,50.17432,'0x3e49e79bce85d863:0xc21dc112b909d49b',4.8,682],
+['جامع أحمد عبدالرحمن الغامدي','m','','الدمام','المنار',26.38057,50.03717,'0x3e49fd49ad238e6f:0x8defc46b707dfd58',4.8,979],
+['مسجد الأنفال','m','','الدمام','الجامعيين',26.38944,50.1028,'0x3e49e4a9903db34f:0x83519a0b27b09147',5.0,17],
+['جامع سلمان الفارسي','m','','الدمام','المريكبات',26.41479,50.09574,'0x3e49fc9f2b21385b:0xe17fcade5f296be4'],
+['جامع الدبل','m','','الدمام','الصفا',26.37702,50.18023,'0x3e49e581259f1b7f:0x49784f18b74600ee',4.8,370],
+['جامع طيبة','m','','الدمام','طيبة',26.36856,50.06301,'0x3e49e326e7d33097:0x19353d3a9c8032e6',4.8,913],
+['جامع الحقيل','m','','الظهران','هجر',26.3666,50.12256,'0x3e49e4f48fae2103:0xc9fcda8f43121b85',4.6,89],
+['جامع الشاب عبدالله بن بدر السويدان','m','','الظهران','الدوحة الجنوبية',26.31542,50.17333,'0x3e49e62353ec29d7:0xebfeafc53d14a16d',4.8,1791],
+['جامع غازي القصيبي','m','','الجبيل','',27.1125,49.51481,'0x3e3505f0571dbf37:0x85e0503a4dc4f073',4.5,111],
+['جامع الشيخ عبدالله فؤاد بوبشيت','m','فخم وصوت الإمام','الخبر','حي البحر',26.3635,50.22164,'0x3e49ef76bc36d9ff:0x430cb63a06856939',4.9,453,'الإمام: القارئ أحمد بن قاسم العقاب، صاحب التلاوات الخاشعة؛ والجامع نفسه من أرقى جوامع الشرقية تصميمًا ونظافة',0],
+['جامع يوسف بن محمد آل بريك الدوسري','m','فخم وصوت الإمام','الدمام','الشاطئ الشرقي – طريق الملك عبدالله',26.45881,50.13177,'0x3e49fbba009dc733:0xa0b996b216093f8b',4.8,1497,'المسجد والإمام معًا: جامع فخم واسع بلا أعمدة، وضيافة زمزم وقهوة وتمر، وصوت الإمام أكثر ما يُذكر في المراجعات',1],
+['جامع يوسف بن أحمد كانو','m','صوت الإمام','الدمام','الشاطئ الغربي – مقابل الكورنيش',26.46082,50.11433,'0x3e49fbec50e8ce3b:0x8d3573843f6d3b26',4.8,831,'الإمام: يُعرف بين المصلين بمسجد الشيخ سعد الغامدي، والتلاوة رخيمة؛ وموقعه على الكورنيش مع ضيافة شاي وقهوة',1],
+['جامع عمرو بن الجموح','m','عمارة فخمة','الدمام','ابن خلدون',26.41741,50.10066,'0x3e49fc9e24023177:0x998e0004be974f06',4.9,2902,'المسجد: تحفة معمارية إسلامية من أعلى جوامع الشرقية تقييمًا، وأجواء هادئة مع الطيور، وتراويحه بصوت رخيم',1],
+['جامع الملك فهد (جامع الدمام الكبير)','m','عمارة فخمة','الدمام','السوق',26.44086,50.10294,'0x3e49fb87174d2b6d:0x9545c8eb2378aed8',4.7,3133,'المسجد: من أكبر جوامع الشرقية وأعرقها، فيه هيبة وعمارة مميزة، ويُذكر أن صوت الإمام مميز',1],
+['جامع الوابل','m','صوت الإمام','الدمام','الروضة – طريق الدمام الجبيل',26.39778,50.07662,'0x3e49fcc6423bd2d1:0x9db5804438196b97',4.8,2225,'الإمام: وجهة أهل الدمام للتراويح والقيام، وتذكر المراجعات تلاوة الشيخ د. محمد هزاع والشيخ عبدالرحمن المحيسن',1],
+['جامع الشيخ سالم بن صالح العجيمي','m','فخم وصوت الإمام','الدمام','الفيصلية',26.3889,50.05344,'0x3e49fd25f32bc853:0xbcb743bc4b6c9e23',4.8,684,'المسجد والإمام معًا: جامع جديد كبير ونظيف، والإمام صوته جميل يشرح الصدر',1],
+['جامع عبدالرحمن بن عوف','m','صوت الإمام','الخبر','الكورنيش – شارع جبال السروات',26.31225,50.22617,'0x3e49e9ac9c6b35f7:0x8d4ec08f4def7dfa',4.8,950,'الإمام: يصفون صوت الإمام الشيخ سامي بأنه من أعذب الأصوات، ويكثر ذكر الشيخ سعد الغامدي في مراجعاته',1],
+['جامع عبدالكريم الخريجي','m','فخم وصوت الإمام','الخبر','البندرية – طريق الملك فيصل',26.31174,50.21615,'0x3e49e988c99e9015:0xab5c97b6d3c54294',4.9,720,'المسجد والإمام معًا: تصميم جميل تحيط به الأشجار وأجواء هادئة، والإمام أكثر ما يُمدح فيه',1],
+['جامع عبدالعزيز علي التركي','m','فخم وصوت الإمام','الخبر','اليرموك',26.32039,50.21991,'0x3e49e944891333c3:0xf9144efe36c480e',4.8,607,'المسجد والإمام معًا: تصميم فني في قلب الخبر، ونظافة ورائحة طيبة، ويُمدح صوت الإمام في التراويح',1],
+['Koy & Bakery House','s','مخبز','الخبر','البندرية',26.30419,50.21125,'0x3e49e9e832bf1e97:0x9ae83c30da70450f',4.5,5054,'الشكشوكة، البانكيك، توست البروليه'],
+['آيس كريم جمانة','s','آيس كريم','الخبر','الخبر الشمالية',26.28923,50.21153,'0x3e49e83975f14377:0x4ed1779064a7d48f',4.5,1339,'آيس كريم المانجو، الشمّام، الفانيلا'],
+['منتجع واحة سالمية','f','منتجع','الخبر','اللؤلؤ',26.12372,50.13432,'0x3e49dbc5d2f7872d:0xbeb9407ac72913c',4.4,603],
+['فندق هوليداي إن الخليج','f','فندق','الخبر','التحلية',26.18732,50.18742,'0x3e49c324454e0e91:0x258e6a1c9a82e8eb',4.2,2309],
+['راس الزبنة','f','بر وطبيعة','الظهران','',26.00829,50.03979,'0x3e49d754b075ea57:0xb70899a0f2bb5d8',4.1,156],
+['كورنيش رأس تنورة','f','شاطئ','رأس تنورة','',26.76194,50.04126,'0x3e4a09979b3c55fd:0x2672640b1e67964f',4.5,5628],
+['كوكورو Kokoro','r','ياباني (كاري)','الخبر','العليا',26.30508,50.1783,'0x3e49e7c45644c11f:0xa22befaac09dbf0c',4.5,2894,'دجاج كاتسو بالكاري، سلطة البطاطس، الربيان'],
+['ليوباردو Leopardo','r','إيطالي وبيتزا','الخبر','الراكة الجنوبية',26.35031,50.19529,'0x3e49ef764fffd227:0x2d4cb991373d465e',4.4,5053,'المسخّن، التيراميسو، بيتزا الكمأة'],
+['عجيل','r','برجر','الدمام','حي الشاطئ – أقرب فرع',26.46438,50.12172,'0x3e49fb31a5f90acf:0x6710f63dadfc3aea',4.1,416,'فيلي تشيز ستيك، ساندويتش دجاج الفيليه',0,'0x3e49e9575e724c85:0xb7be20854fd4815e'],
+['لاما LLAMA','c','مقهى ومخبز','الدمام','الشعلة',26.36656,50.09391,'0x3e49e33432d22fff:0x24b402d7a15bb6b6',4.5,3958,'الفلات وايت، مافن التوت، كيكة الجزر'],
+['محمصة ومقهى قاف Qaf','c','محمصة','الدمام','الشعلة – أقرب فرع',26.36973,50.08408,'0x3e49e3004d396de5:0xd417e96d3beb17ce',4.5,609,'الفلات وايت، الكورتادو، كيكة العسل'],
+['دبوس «الظهران»','p','','الظهران','',26.1386,49.99992,'0x3e3620b8c5d46137:0xd9299dfe769d6ca4'],
+['دبوس «617»','p','','الظهران','',26.14938,50.07452,'0x3e49deccb0c9a915:0xc64804600dbd81fc'],
+['دبوس قرب شاطئ نصف القمر','p','','الظهران','نصف القمر',26.15049,50.07273,''],
+['دبوس جنوب الخبر','p','','الخبر','',26.15674,50.15591,''],
+['ريمدي Remedy','c','محمصة','الدمام','الشاطئ الشرقي',26.47943,50.13268,'0x3e49fb6b24131577:0x26026498f8fae40b',4.9,1600,'تجربة المحاصيل، الفلات وايت، الـV60',1],
+['محمصة ومقهى أورن Oryn','c','محمصة','الدمام','الفيصلية',26.39023,50.06615,'0x3e49fdc235cf4331:0x34eab5c8c3d43378',4.8,364,'الإسبريسو، التيراميسو، البقلاوة',1],
+['دينسيتي Density','c','محمصة ومخبز','الخبر','الكورنيش – شارع الأمير تركي',26.31972,50.22276,'0x3e49e9ca43ded575:0x72a33c8ac230ac3b',4.4,1192,'التوست، أصابع الوافل، الكركديه',1],
+['مخبز ومقهى دوت Dot','s','مخبز وحلا','الخبر','الكورنيش',26.28207,50.22194,'0x3e49e9ca1ba2419f:0x6cbc6c59ee5120dd',4.6,3973,'ساندويتش الحلوم، اللاتيه، ساندويتش البيض المخفوق',1],
+['بيكان بيكري هاوس Pecan','s','مخبز وحلا','الخبر','الخبر الشمالية',26.30008,50.21229,'0x3e49e90004edab3f:0x316257468482a530',4.6,896,'كروسان اللوز، الدانيش، دوائر القرفة',1],
+['017 Specialty Coffee','c','قهوة مختصة','الدمام','الشاطئ – طريق الملك عبدالله',26.45208,50.13042,'0x3e49fb554e32fd2d:0x71d46df356f65711',4.6,1129,'التوست، الكركديه، الـV60',1],
+['زليبرتي ZELEBRITY Roasters','c','محمصة وبوظة','الدمام','المنار',26.37804,50.05853,'0x3e49e390d2f78643:0xc32a45641a0b6d51',4.5,1163,'الجيلاتو، الكوكيز، الـV60',1],
+['محمصة ومقهى إفريز','c','محمصة','الدمام','الفيصلية',26.4052,50.07004,'0x3e49fdfacdf851e3:0x34d1720a75edcb03',4.4,1209,'الفلات وايت، التيراميسو، موس المانجو',1],
+['محمصة ميست للقهوة المختصة','c','محمصة','الدمام','الروضة',26.40697,50.0729,'0x3e49fd011e953f15:0x7b899290c20dcfbd',4.6,278,'الفلات وايت، اللاتيه',1],
+['مقهى تن Ten°','c','قهوة مختصة','الدمام','الراكة الشمالية',26.36753,50.18631,'0x3e49efa5d8ff010d:0x383efc0f63a4ee5d',4.6,600,'الإسبريسو، الفلات وايت، التشيز كيك',1],
+['طريق اربعين','c','قهوة مختصة','الخبر','الخبر الشمالية',26.29767,50.21952,'0x3e49e9004de6afab:0xe7b3af31d28791f2',4.7,590,'البسبوسة، بودينغ الفانيلا، التشيز كيك',1],
+['ساترن بيكري Saturn','s','مخبز وحلا','الخبر','قرطبة',26.34443,50.18542,'0x3e49efdda0cd5175:0xf6107f1940a7f57b',4.6,396,'خبز العجينة المتخمّرة، باستيل دي ناتا، البريوش',1],
+['موماز Moma\'s','r','فطور','الدمام','البدائع',26.45303,50.1168,'0x3e49fb0f570db409:0x66562ebbfaa11312',4.7,1957,'الشكشوكة، الحلوم، طبق Sunshine',1],
+['حارة ورد Harat Ward','r','فطور','الدمام','السلام',26.45759,50.09711,'0x3e49fd1a7bfe3531:0xd6a0a08db76be9c',4.8,10601,'البرياني، الكبة باللبن، الشاكرية',1],
+['شرفة كوز Cuz Balcony','r','فطور','الدمام','السلام – طريق الخليج',26.45587,50.10226,'0x3e49fb0014af3b43:0x68d774986353f490',4.6,2797,'كوز حلوم، الشكشوكة، الباذنجان بالفيتا',1],
+['كافيه سولاس Solas','r','فطور','الدمام','المحمدية – طريق الخليج',26.46555,50.06045,'0x3e49fff590e2ef89:0x81054439f9dc1da2',4.7,6775,'الكبدة، الشكشوكة، الحلوم',1],
+['فطور الأولين Alawlen','r','فطور','الخبر','الخبر الشمالية',26.29483,50.21734,'0x3e49e9cf177dea8d:0xae384d8c86d95391',4.7,2071,'الفول، المعصوب، العريكة',1],
+['أفلين Aveline Bakery','s','مخبز','الخبر','الراكة الجنوبية',26.35285,50.20127,'0x3e49ef006bb03909:0xdeceb12b2f1291e2',4.5,1434,'حلى المانجو، توست البروليه، فلات بريد بجبن العكاوي',1],
+['دولشتو Dolcetto Bakery','s','مخبز','الظهران','القصور',26.34336,50.14809,'0x3e49e50077c38465:0x7262e3a4015b9769',4.6,863,'الكروسان، الهوت تشوكلت، التيراميسو',1],
+['جامع عبدالعزيز العلي البسام','m','حديث بتصميم عصري','الخبر','الجسر',26.20925,50.20325,'',4.8,18,'أحدثها: افتُتح أواخر ٢٠٢٦، أول جامع في المملكة بهيكل حديدي مسبق التصميم، ووسطه بلا أعمدة. قد لا يكون فُتح للصلاة كاملًا، فتأكّد قبل الذهاب',1],
+['جامع نساج تاون','m','حديث بتصميم عصري','الدمام','نساج تاون ٢ – الإسكان',26.33114,49.99926,'',4.8,175,'جامع حيّ جديد بنته «رتال» في مشروع نساج تاون، ويصفه المصلّون بالتحفة المعمارية',1],
+['جامع سعيد رداد','m','حديث بتصميم عصري','الدمام','المريكبات',26.41479,50.09574,'',4.9,2147,'عمارة معاصرة لافتة بتفاصيل تصميم غير مألوفة، وقاعات صلاة واسعة',1],
+['جامع جوزاء القحطاني','m','حديث بتصميم عصري','الخبر','الكورنيش',26.30403,50.2272,'',4.8,1864,'على البحر مباشرة: تصميم بسيط أنيق تحيط به نوافير مضيئة، وإطلالة على الكورنيش وبرج المياه',1],
+['جامع صالح اللحيدان','m','حديث بتصميم عصري','الدمام','الفيصلية',26.396,50.07006,'',4.8,253,'تصميم وتوزيع داخلي متقن، ويعدّه بعض المصلّين من أجمل جوامع الشرقية',1]
+];
+const BH=[
+['FYR','r','مطبخ عالمي','المنامة','ضاحية السيف',26.23363,50.54071,'0x3e49a50b225c9da1:0xa60f595cb5e1f565',4.6,3479,'برجر الواغيو، سلطة الذرة والكينوا، البينك باستا'],
+['نوماد إيربن إيتري','r','مطبخ عالمي','المنامة','',26.23895,50.53542,'0x3e49a56a639495bd:0xe67a54d78e2effe7',4.6,4011,'الفرنش توست، الشكشوكة، البيض بنديكت'],
+['بيكل Pickl','r','برجر','المنامة','العالي مول، ضاحية السيف',26.23353,50.54119,'0x3e49a58ff36f2a71:0xae29416d80c7f91',4.5,2256,'التشيز برجر، أصابع الدجاج، ساندويتش الدجاج'],
+['سلايدر ستيشن','r','برجر','المنامة','الجفير',26.21454,50.59282,'0x3e49af33bdcb9e6d:0xfce95a1c1f2cb883',4.4,4131,'سلايدر الشرمب، بطاطس كوماندو، سلايدر التندرلوين'],
+['مطعم بانو','r','إيراني','المنامة','بو غزال',26.21062,50.57233,'0x3e49af144520fee9:0x40889f38d27f778d',4.5,3469,'جوجه كباب، كباب اللحم، الكوبيدة'],
+['مقهى حاجي','r','شعبي','المنامة','شارع الحكومة',26.23342,50.57445,'0x3e49af600e2df255:0x6f37c987e9a5fc1d',4.1,4801,'الكبدة، الفول، البلاليط'],
+['مطعم تبريز','r','سمك وبحري','السهلة','السهلة الجنوبية',26.20448,50.54121,'0x3e49af963b330f31:0xc6c9d9459d610a78',4.1,14386,'السمك المشوي، الصيادية، المجبوس'],
+['مطعم ڤيلا ماماز','r','شرق أوسطي','المرخ','مقابل مجمع سار',26.19805,50.47685,'0x3e49b07eaf6db67f:0x78faefe51028dcfd',4.2,6581,'الصيادية، ورق العنب، أم علي'],
+['SOUL','r','أخرى','مدينة زايد','',26.16568,50.54181,'0x3e49af55283b107d:0xfecb92cdac2ff11d',4.1,300,'ساندويتش الدجاج، برجر الدجاج باللبن، البطاطس'],
+['مطعم الشعلة','r','تركي','المحرق','',26.26726,50.61581,'0x3e49a61547fb6da9:0xc3b9c234910ab875',4.2,3438,'المشاوي على الفحم، الضاني، طبق الشاورما'],
+['مطعم الأبراج','r','أخرى','المحرق','',26.26756,50.61518,'0x3e49a66ad332cc3d:0x89d114c337284ec',4.0,2493,'المقبلات، الحمص، الربيان'],
+['مطعم ليالي فلسطين','r','أخرى','المحرق','',26.24856,50.60529,'0x3e49a5d57ee5c59b:0x36c7bbb66397e26e',4.6,8518,'شيش طاووق، الحمص، سلطة الشمندر'],
+['مطعم واحة حضرموت','r','يمني','الرفاع','طريق 111',26.12607,50.56103,'0x3e49ac4eba9c9c53:0xbf42b8f51182b079',4.0,445,'الخبز اليمني الملوّح، الشكشوكة العدنية، النواشف'],
+['مطعم ومشويات ترن ترن','r','مشويات','الرفاع','شارع الشيخ عيسى',26.11523,50.5752,'0x3e49acf54540ea23:0x8540738414ecd78c',4.1,2076,'التكة المشكّلة، الكباب، الريش'],
+['مسكوف','r','أخرى','سند','شارع 77',26.14742,50.58425,'0x3e49ac10420784b5:0xe07690fcb74ade17',4.2,1732,'المجبوس، الروبيان المقلي، العروسة دفتر'],
+['مسجد الفاتح','m','','المنامة','الجفير',26.21893,50.59803,'0x3e49a8cb12a1874b:0x6b125f410074e17d',4.8,6100],
+['جامع الحسن','m','','المحرق','الساية',26.27618,50.59909,'0x3e49a678df91affb:0x8eca30fcf70c8468',4.9,696],
+['جامع عائشة بنت محمد المطروشي','m','','المحرق','البسيتين',26.30332,50.63006,'0x3e49a73707ff3c47:0x71748ab48470f331',4.8,61],
+['جامع عبدالله ناس','m','','الحد','',26.23688,50.6613,'0x3e49a9004feb453f:0x1589d5fc5579f1c8',4.9,133],
+['مسجد حسن عبدالله بوخوة','m','','سار','خلف سار مول',26.20012,50.49761,'0x3e49b1c8a41a70ff:0x5d1a678e3f76adc4',4.9,72],
+['جنة دلمون المفقودة','f','حديقة مائية','الجنوبية','هورة عنقة',26.01385,50.50993,'0x3e484d8107f9b8a5:0xc8fb2b4c69a7c0dd',4.7,22219],
+['حلبة البحرين الدولية للكارتينغ','f','كارتينغ','الجنوبية','أم جدر',26.0289,50.50863,'0x3e484d643e031bcd:0x8f783170ff54bc1d',4.6,1364],
+['مودا مول Moda Mall','o','مول فاخر','المنامة','مركز البحرين التجاري العالمي',26.23965,50.58127,'0x3e49a5f6861f09bd:0x87d6f778294d47e3',4.4,5738,'أكبر تشكيلة ماركات فاخرة في البحرين: Cartier وGraff وTiffany وD&G وPatek Philippe، ومطاعم كثيرة'],
+['مراسي جاليريا Marassi Galleria','o','مول فاخر','المحرق','مراسي البحرين – على البحر',26.30172,50.64281,'0x3e49a6e72f4b1c9b:0x2f93397265d23df5',4.7,5904,'مول على الشاطئ فيه Chanel وHermès وDior وLouis Vuitton وGucci وPrada'],
+['مجمع الأفنيوز The Avenues','o','مركز تسوق','المنامة','الواجهة البحرية – شارع 4660',26.24572,50.5854,'0x3e49a5f064f0a013:0xe0aae9ebaaec9a58',4.5,35219],
+['سوق البراحة','o','سوق شعبي','المحرق','',26.30492,50.63661,'0x3e49a720f3a04adf:0x9618a9294d4228e9',4.5,5707],
+['مرفأ البحرين المالي','o','مركز أعمال','المنامة','شارع الملك فيصل',26.23762,50.57345,'0x3e49a58b0e7fcf9d:0x9f51bd01fae45bad',4.5,5663],
+['«Title:»','o','متجر','المنامة','',26.24347,50.58205,'0x3e49a500613a9489:0x4e07df4b2663e1e5',4.2,291],
+['EVA Bahrain','u','','المنامة','',26.22026,50.5461,'0x3e49afdb401d2301:0xeba56711f887c47d',4.9,1689],
+['ذا أورانجري The Orangery','r','فطور','المنامة','العدلية – فندق بالم يارد',26.20867,50.59604,'0x3e49af2ccc16ef51:0xbcfaf99a6906c874',4.5,4098,'الفرنش توست، المناقيش بالزعتر والجبن، الشكشوكة',1],
+['مطعم الروشنة','r','فطور','سند','',26.14522,50.5853,'0x3e49ac60e52b7a77:0x5a10bc4e9af64db2',4.6,4099,'الفلافل، الشكشوكة، البلاليط',1],
+['ليرز Layers Croissanterie','s','مخبز','المنامة','العدلية',26.22054,50.58842,'0x3e49afa56821b87b:0x487257b1f3dd16b1',4.7,564,'كروسان اللوز، الدانيش، كروسان المشروم بالترافل',1],
+['ليلو Lilou Artisan Patisserie','s','مخبز','المنامة','العدلية',26.21462,50.59061,'0x3e49af314e32915b:0x4c91d43eca8e1dea',4.4,722,'جرهام المانجو، الفرنش توست بالنوتيلا',1],
+['مسجد آركابيتا','m','حديث بتصميم عصري','المنامة','خليج البحرين',26.24883,50.5835,'',4.9,132,'مكعّب حجري على الماء بنوافذ تُدخل ضوء النهار، ومئذنة يعلوها هلال يضيء ليلًا، وفاز بجائزة الفوزان لعمارة المساجد. قريب جدًا من كونراد',1],
+['جامع الشيخ عيسى بن سلمان آل خليفة الكبير','m','حديث بتصميم عصري','المحرق','ديار المحرق',26.29564,50.64147,'',4.8,377,'جامع جديد في ديار المحرق: فضاء داخلي مفتوح وواسع وحديقة حوله، وجولات إرشادية مجانية',1],
+['جامع سلمان بن حمد آل خليفة','m','حديث بتصميم عصري','عوالي','',26.08656,50.5407,'',4.8,272,'جامع حديث البناء من أكبر جوامع البحرين: واجهات ضخمة من الجهات الأربع وتشطيب فاخر في الداخل',1],
+['جامع خنجي','m','حديث بتصميم عصري','الدير','',26.31572,50.6281,'',4.7,26,'جامع جديد اكتمل بناؤه مؤخرًا ويتسع لنحو ٦٠٠ مصلٍّ، وإمامه الشيخ فهد ربيعة',1],
+['جامع يوسف بن أحمد كانو','m','حديث بتصميم عصري','مدينة حمد','الدوار الثالث',26.13296,50.49875,'',4.7,364,'جدران بخامات وملمس مميّز، وإضاءة هادئة، ومصلّى خارجي للشتاء',1]
+];
+const REG={
+ east:{t:'أماكني في المنطقة الشرقية',home:{n:'بريرا',full:'بريرا الدمام',lat:26.47011,lng:50.12384},data:EAST,
+  labels:[['الدمام',26.425,50.02],['الخبر',26.255,50.255],['الظهران',26.33,50.07],['رأس تنورة',26.70,50.09]],
+  note:'«مقترحات Claude» ليست من قائمتك: محامص ومقاهٍ ومخابز ومطاعم فطور في الشرقية لا فروع لها في الرياض بحسب Google Maps، وخمسة جوامع حديثة بتصميم عصري (النوع: «حديث بتصميم عصري») أُضيفت في ٩ ديسمبر ٢٠٢٦، والتقييم المعروض كما ظهر في ٧ ديسمبر ٢٠٢٦. لم يُدرج «مكان كشتة بالخط» لأنه شرق الرياض.'},
+ bh:{t:'أماكني في البحرين',home:{n:'كونراد',full:'كونراد – مرفأ البحرين المالي',lat:26.23847,lng:50.57583},data:BH,
+  labels:[['المحرق',26.285,50.655],['الرفاع',26.10,50.535],['المنطقة الجنوبية',26.045,50.535]],
+  note:'«مقترحات Claude» ليست من قائمتك: مطعما فطور اختيرا بحسب تقييمات Google Maps في ٧ ديسمبر ٢٠٢٦، وخمسة جوامع حديثة بتصميم عصري (النوع: «حديث بتصميم عصري») أُضيفت في ٩ ديسمبر ٢٠٢٦. الأماكن المعلَّمة «غير مصنّف» لم يتضح نوعها من بيانات الخريطة، و«Title:» اسم المكان كما هو محفوظ في قائمتك.'}
+};
+const rad=d=>d*Math.PI/180;
+const dist=(a,b)=>{const R=6371,dl=rad(b.lat-a.lat),dg=rad(b.lng-a.lng),h=Math.sin(dl/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+let HOME,P,LABELS,ME=null;
+const setReg=r=>{const R=REG[r];HOME=R.home;LABELS=R.labels;P=R.data.map((x,i)=>({i,n:x[0],c:x[1],sub:x[2],city:x[3],hood:x[4],lat:x[5],lng:x[6],id:x[7],rt:x[8],rc:x[9],best:x[10]||'',g:x[11]===1,k:x[12]||''}));if(ME)HOME={n:ME.n||'موقعك',full:ME.full||'موقعك الحالي',lat:ME.lat,lng:ME.lng};P.forEach(p=>p.d=dist(HOME,p))};
+const nf=new Intl.NumberFormat('ar-SA',{maximumFractionDigits:1});
+const rf=new Intl.NumberFormat('ar-SA',{minimumFractionDigits:1,maximumFractionDigits:1});
+const fmt=d=>d<10?nf.format(Math.round(d*10)/10):nf.format(Math.round(d));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={reg:'east',cat:'all',sub:'',sort:'type',q:'',vis:'todo',src:'all'};
+let DL=new Set();try{DL=new Set(JSON.parse(localStorage.getItem('eastDeleted')||'[]'))}catch(e){}
+let V=new Set();try{V=new Set(JSON.parse(localStorage.getItem('eastVisited')||'[]'))}catch(e){}
+try{if(!localStorage.getItem('eastSeeded')){["east:0x3e49fb0014af3b43:0x68d774986353f490", "east:0x3e49ef764fffd227:0x2d4cb991373d465e", "east:0x3e49e9004a4f44c3:0xcd0085ce2daf2776", "east:0x3e49e33432d22fff:0x24b402d7a15bb6b6", "east:0x3e49e9166a004fe1:0x26f004d11a00ec00"].forEach(k=>V.add(k));["east:0x3e49fc0e696e7d0d:0x550c0ed244c602a", "east:0x3e49c324454e0e91:0x258e6a1c9a82e8eb", "east:0x3e49e74fd7e4b195:0xf96b029e743e0f7b", "bh:0x3e49ac60e52b7a77:0x5a10bc4e9af64db2", "east:0x3e49e865cdedb1a9:0x4e07eb6bc1bf8556", "east:0x3e49fb0f570db409:0x66562ebbfaa11312", "east:0x3e49fd1a7bfe3531:0xd6a0a08db76be9c", "east:0x3e49e9cf177dea8d:0xae384d8c86d95391", "east:0x3e49fff590e2ef89:0x81054439f9dc1da2", "east:0x3e49fcf6e54a2393:0xcc8a67441f7a05fe", "east:0x3e49e4a64d690e33:0x9de45e020b8f5156", "east:0x3e49e83a5f52b4a9:0x27f1c132fc0ebd0e", "east:0x3e49fb6b24131577:0x26026498f8fae40b", "east:0x3e49fb554e32fd2d:0x71d46df356f65711", "east:0x3e49fd011e953f15:0x7b899290c20dcfbd", "east:0x3e49fdfacdf851e3:0x34d1720a75edcb03", "east:0x3e49fdc235cf4331:0x34eab5c8c3d43378", "east:0x3e49e97ef227c6f5:0xaf7e88fc7190e757", "east:0x3e49e95531b06173:0xbd6c0bdec8c2a4f0", "east:0x3e49e7d05b94d8ff:0x7fdbf065b63643f5", "bh:0x3e49a500613a9489:0x4e07df4b2663e1e5", "east:0x3e49e7d3036f97f7:0xd592227a3f8a8039", "east:0x3e49fe80b45c9407:0x1acb19deb4ca3332", "east:0x3e49e7c45644c11f:0xa22befaac09dbf0c", "east:0x3e49e933ac034a53:0x8ad78f886b9b9b55", "east:0x3e49e3004d396de5:0xd417e96d3beb17ce", "east:0x3e49e390d2f78643:0xc32a45641a0b6d51", "east:0x3e49efa5d8ff010d:0x383efc0f63a4ee5d", "east:0x3e49e9ca43ded575:0x72a33c8ac230ac3b", "east:0x3e49e9004de6afab:0xe7b3af31d28791f2", "east:0x3e49e9575e724c85:0xb7be20854fd4815e", "bh:0x3e49a61547fb6da9:0xc3b9c234910ab875", "bh:0x3e49a66ad332cc3d:0x89d114c337284ec", "bh:0x3e49ac4eba9c9c53:0xbf42b8f51182b079", "bh:0x3e49acf54540ea23:0x8540738414ecd78c", "bh:0x3e49af600e2df255:0x6f37c987e9a5fc1d"].forEach(k=>DL.add(k));localStorage.setItem('eastVisited',JSON.stringify([...V]));localStorage.setItem('eastDeleted',JSON.stringify([...DL]));localStorage.setItem('eastSeeded','1')}}catch(e){}
+const key=p=>st.reg+':'+(p.k||p.id||p.n);
+try{Object.assign(st,JSON.parse(localStorage.getItem('eastPlaces')||'{}'));if(!localStorage.getItem('eastVisV2')){st.vis='todo';localStorage.setItem('eastVisV2','1')}}catch(e){}
+if(st.cat!=='all'&&!CATS[st.cat]){st.cat='all';st.sub=''}
+if(!REG[st.reg])st.reg='east';
+setReg(st.reg);
+const save=()=>{try{localStorage.setItem('eastPlaces',JSON.stringify({reg:st.reg,cat:st.cat,sub:st.sub,sort:st.sort,vis:st.vis,src:st.src}))}catch(e){}};
+let hi=-1;
+const live=()=>P.filter(p=>!DL.has(key(p)));
+const visible=()=>{const q=st.q.trim();return P.filter(p=>(st.vis==='del'?DL.has(key(p)):!DL.has(key(p)))&&(st.cat==='all'||p.c===st.cat)&&(!st.sub||p.sub===st.sub)&&(!q||(p.n+' '+p.hood+' '+p.city+' '+p.sub).includes(q))&&(st.src==='all'||(st.src==='sug')===(p.g))&&(st.vis==='all'||st.vis==='del'||(st.vis==='done')===V.has(key(p))))};
+
+const catsEl=document.getElementById('cats'),subsEl=document.getElementById('subs'),listEl=document.getElementById('list');
+function drawCats(){
+  
+  const L=st.vis==='del'?P.filter(p=>DL.has(key(p))):live();
+  const opts=[['all','الكل',L.length]].concat(Object.keys(CATS).map(k=>[k,CATS[k][0],L.filter(p=>p.c===k).length]).filter(o=>o[2]));
+  {const nd=P.filter(p=>DL.has(key(p))).length;document.getElementById('delBtn').textContent=nd?'المحذوفات ('+nf.format(nd)+')':'المحذوفات';}
+  const R=REG[st.reg];
+  document.getElementById('ttl').textContent=R.t;
+  document.getElementById('sub').textContent=(()=>{const LL=live(),k=LL.filter(p=>!p.g).length,g=LL.length-k;return 'من قائمة «أماكن أريد زيارتها» — '+nf.format(k)+' مكانًا'+(g?' و'+nf.format(g)+' مقترحات':'')})()+'، والمسافات تقريبية بخط مستقيم من '+HOME.full;
+  document.getElementById('note').textContent=R.note;
+  document.title=R.t;
+  document.querySelectorAll('#regs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===st.reg));
+  catsEl.innerHTML=opts.map(([k,l,n])=>`<button class="chip" data-k="${k}" aria-pressed="${st.cat===k}">${k!=='all'?`<i style="width:9px;height:9px;border-radius:50%;background:${CATS[k][1]}"></i>`:''}${l} <b>${nf.format(n)}</b></button>`).join('');
+  const subs=st.cat==='all'?[]:[...new Set(P.filter(p=>p.c===st.cat&&p.sub).map(p=>p.sub))];
+  subsEl.innerHTML=subs.length>1?['<span class="lab">النوع</span>',`<button class="chip" data-s="" aria-pressed="${!st.sub}">الكل</button>`].concat(subs.map(s=>`<button class="chip" data-s="${esc(s)}" aria-pressed="${st.sub===s}">${esc(s)} <b>${nf.format(P.filter(p=>p.c===st.cat&&p.sub===s).length)}</b></button>`)).join(''):'';
+  document.querySelectorAll('#src button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.src));
+  document.querySelectorAll('#vis button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.vis));{const nd=live().filter(p=>V.has(key(p))).length;document.getElementById('doneBtn').textContent=nd?'زرته ('+nf.format(nd)+')':'زرته'}
+  {const LV=live(),n=LV.filter(p=>V.has(key(p))).length;document.getElementById('prog').innerHTML=st.vis==='del'?'الأماكن المحذوفة لا تظهر في القوائم ولا على الخريطة، ويمكن استرجاعها في أي وقت.':n?`زرت <b>${nf.format(n)}</b> من ${nf.format(LV.length)} مكانًا في ${st.reg==='bh'?'البحرين':'الشرقية'}`:'اضغط «لم أزره» على أي مكان بعد زيارته ليُعلَّم.'}
+  document.querySelectorAll('#sort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.sort));
+}
+const card=p=>{
+  const map=p.id?`https://www.google.com/maps?ftid=${p.id}`:`https://www.google.com/maps?q=${p.lat},${p.lng}`;
+  const dir=`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+  const where=[p.hood,p.city].filter(Boolean).join('، ');
+  const dn=V.has(key(p));
+  return `<article class="card${p.i===hi?' hi':''}${dn?' done':''}${p.g?' sg':''}" id="p${p.i}" data-i="${p.i}"><div class="nm">${esc(p.n)}</div><div class="km">${fmt(p.d)}<small>كم</small></div><div class="meta">${p.g?`<span class="sug">مقترح من Claude · ★ ${rf.format(p.rt)} <small>(${nf.format(p.rc)})</small></span>`:p.rt?`<span class="rate">★ ${rf.format(p.rt)} <small>(${nf.format(p.rc)} تقييم)</small></span>`:''}<span class="tag"><i style="background:${CATS[p.c][1]}"></i>${p.sub?esc(p.sub):esc(CATS[p.c][0])}</span><span>${esc(where)}</span></div>${p.best?`<div class="best"><b>${p.c==='m'?'يميّزه:':p.c==='o'?'أبرز ما فيه:':'جرّب:'}</b> ${esc(p.best)}</div>`:''}<div class="acts"><a href="${map}" target="_blank" rel="noopener">فتح في الخرائط</a><a href="${dir}" target="_blank" rel="noopener">الاتجاهات</a>${st.vis==='del'?'':`<button class="chk" data-v="${p.i}" aria-pressed="${dn}"><span>${dn?'✓':''}</span>${dn?'زرته':'لم أزره'}</button>`}<button class="del${st.vis==='del'?' res':''}" data-d="${p.i}" title="${st.vis==='del'?'استرجاع':'حذف من القائمة'}">${st.vis==='del'?'استرجاع':'حذف'}</button></div></article>`;
+};
+function drawList(){
+  const v=visible();
+  if(!v.length){listEl.innerHTML='<p class="empty">لا توجد أماكن مطابقة.</p>';return}
+  const near=(a,b)=>a.d-b.d;
+  let groups;
+  if(st.sort==='near')groups=[['',v.slice().sort(near)]];
+  else if(st.sort==='rate')groups=[['',v.slice().sort((a,b)=>(b.rt||0)-(a.rt||0)||(b.rc||0)-(a.rc||0))]];
+  else if(st.sort==='far')groups=[['',v.slice().sort((a,b)=>b.d-a.d)]];
+  else if(st.sort==='city'){const cs=[...new Set(v.map(p=>p.city))];groups=cs.map(c=>[c,v.filter(p=>p.city===c).sort(near)]).sort((a,b)=>a[1][0].d-b[1][0].d)}
+  else groups=Object.keys(CATS).map(k=>[CATS[k][0],v.filter(p=>p.c===k).sort(near)]).filter(g=>g[1].length);
+  listEl.innerHTML=groups.map(([t,a])=>(t?`<h2>${esc(t)} <small>${nf.format(a.length)}</small></h2>`:'<h2 style="margin-top:12px"><small>'+nf.format(a.length)+' مكانًا</small></h2>')+`<div class="grid">${a.map(card).join('')}</div>`).join('');
+}
+
+const svg=document.getElementById('map'),fig=document.getElementById('fig');
+function drawMap(){
+  const W=fig.clientWidth,H=fig.clientHeight,pad=28,k=Math.cos(rad(26.4));
+  const v=new Set(visible().map(p=>p.i));
+  const core=P.filter(p=>p.d<=55);const pts=(core.length>=P.length*0.6?core:P).concat([HOME]);
+  const x0=Math.min(...pts.map(p=>p.lng*k)),x1=Math.max(...pts.map(p=>p.lng*k)),y0=Math.min(...pts.map(p=>p.lat)),y1=Math.max(...pts.map(p=>p.lat));
+  const s=Math.min((W-2*pad)/(x1-x0),(H-2*pad)/(y1-y0));
+  const ox=(W-(x1-x0)*s)/2,oy=(H-(y1-y0)*s)/2;
+  const X=g=>W-(ox+(g*k-x0)*s),Y=l=>oy+(y1-l)*s; // RTL page, but keep map true: east on right
+  const XX=g=>ox+(g*k-x0)*s;
+  const CX=g=>Math.min(Math.max(XX(g),14),W-14),CY=l=>Math.min(Math.max(Y(l),14),H-14);const out=p=>XX(p.lng)<8||XX(p.lng)>W-8||Y(p.lat)<8||Y(p.lat)>H-8;
+  const hx=XX(HOME.lng),hy=Y(HOME.lat),pxkm=s/111;
+  let o=`<rect width="${W}" height="${H}" fill="var(--sea)"/>`;
+  [5,10,20,40,80].forEach(r=>{const R=r*pxkm;if(R>Math.hypot(W,H))return;o+=`<circle cx="${hx}" cy="${hy}" r="${R}" fill="none" stroke="var(--home)" stroke-opacity=".35" stroke-dasharray="3 5"/>`;const tx=hx+R*0.72,ty=hy-R*0.72;if(ty>14&&tx<W-30)o+=`<text x="${tx}" y="${ty}" text-anchor="middle">${nf.format(r)} كم</text>`});
+  LABELS.forEach(([t,la,lg])=>{const lx=XX(lg),ly=Y(la);if(lx>20&&lx<W-20&&ly>14&&ly<H-6)o+=`<text x="${lx}" y="${ly}" text-anchor="middle" style="font-weight:700;fill:var(--ink);opacity:.55">${t}</text>`});
+  P.filter(p=>!v.has(p.i)&&(st.vis==='del'||!DL.has(key(p)))).forEach(p=>o+=`<circle cx="${CX(p.lng)}" cy="${CY(p.lat)}" r="3" fill="var(--mute)" opacity=".25"/>`);
+  P.filter(p=>v.has(p.i)).sort((a,b)=>(a.i===hi)-(b.i===hi)).forEach(p=>{const cx=CX(p.lng),cy=CY(p.lat),ob=out(p);o+=`<circle class="dot" data-i="${p.i}" cx="${cx}" cy="${cy}" r="${p.i===hi?9:6}" fill="${ob||p.g?'var(--sea)':CATS[p.c][1]}" opacity="${V.has(key(p))?.35:1}" stroke="${ob||p.g?CATS[p.c][1]:'var(--card)'}" stroke-width="${ob||p.g?3:2}"><title>${esc(p.n)} — ${fmt(p.d)} كم</title></circle>`;if(ob)o+=`<text x="${Math.min(Math.max(cx,70),W-70)}" y="${cy<H/2?cy+22:cy-12}" text-anchor="middle">${esc(p.city)} ↗ ${fmt(p.d)} كم</text>`});
+  o+=`<circle cx="${hx}" cy="${hy}" r="8" fill="var(--home)" stroke="#fff" stroke-width="3"/><text x="${hx+12}" y="${hy+5}" style="font-weight:700;fill:var(--home)">${HOME.n}</text>`;
+  if(hi>=0){const p=P[hi];o+=`<text x="${Math.min(Math.max(CX(p.lng),60),W-60)}" y="${Math.max(CY(p.lat)-14,14)}" text-anchor="middle" style="font-weight:700;fill:var(--ink)">${esc(p.n)}</text>`}
+  svg.innerHTML=o;
+}
+const drawLegend=()=>{document.getElementById('legend').innerHTML=Object.keys(CATS).filter(k=>P.some(p=>p.c===k)).map(k=>`<span><i style="background:${CATS[k][1]}"></i>${CATS[k][0]}</span>`).join('')+(P.some(p=>p.g)?`<span><i style="background:var(--sea);box-shadow:inset 0 0 0 2.5px var(--n)"></i>مقترحات Claude (حلقة مفرغة)</span>`:'')+`<span><i style="background:var(--home);outline:2px solid #fff"></i>${esc(REG[st.reg].home.full)}</span>`};
+const render=()=>{drawCats();drawLegend();drawList();drawMap();save()};
+document.getElementById('regs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b||b.dataset.r===st.reg)return;st.reg=b.dataset.r;setReg(st.reg);st.cat='all';st.sub='';hi=-1;render()});
+catsEl.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;st.cat=b.dataset.k;st.sub='';hi=-1;render()});
+subsEl.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;st.sub=b.dataset.s;render()});
+{const mb=document.getElementById('me'),ml=mb.querySelector('span'),pk=document.getElementById('pick'),ps=document.getElementById('pickSel');let prev='type';
+ const on=(m,label)=>{ME=m;if(!mb.hasAttribute('data-on'))prev=st.sort;mb.setAttribute('data-on','');setReg(st.reg);st.sort='near';mb.removeAttribute('aria-busy');mb.setAttribute('aria-pressed','true');ml.textContent=label+' · إلغاء';pk.hidden=true;render()};
+ const off=()=>{ME=null;mb.removeAttribute('data-on');pk.hidden=true;setReg(st.reg);st.sort=prev;mb.setAttribute('aria-pressed','false');ml.textContent='الأقرب إلى موقعي';render()};
+ const fill=()=>{const live=P.filter(p=>!DL.has(key(p)));const h=REG[st.reg].home;let o='<option value="">— اختر المكان —</option><option value="h">'+esc(h.full)+'</option>';Object.keys(CATS).forEach(k=>{const L=live.filter(p=>p.c===k).sort((a,b)=>a.n.localeCompare(b.n,'ar'));if(L.length)o+='<optgroup label="'+esc(CATS[k][0])+'">'+L.map(p=>'<option value="'+p.i+'">'+esc(p.n)+'</option>').join('')+'</optgroup>'});ps.innerHTML=o};
+ const showPick=()=>{mb.removeAttribute('aria-busy');ml.textContent='الأقرب إلى موقعي';fill();pk.hidden=false;try{const o=JSON.parse(localStorage.getItem('eastMyLoc')||'null');if(o&&Date.now()-o.t<6*3600e3)document.getElementById('pickLoc').value=o.lat.toFixed(5)+', '+o.lng.toFixed(5)}catch(e){}pk.scrollIntoView({behavior:'smooth',block:'nearest'})};
+ const parseLoc=t=>{t=String(t||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/،/g,',');let m=t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||t.match(/[?&](?:ll|q|sll|center|coordinate|daddr|destination)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/i)||t.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||t.match(/(-?\d{1,2}\.\d{3,})\s*°?\s*[NS]?\s*[,\s]\s*(-?\d{1,3}\.\d{3,})/i);if(!m)return null;let la=+m[1],lg=+m[2];if(/\d\s*°?\s*S/i.test(t))la=-Math.abs(la);if(Math.abs(la)>90||Math.abs(lg)>180)return null;return{lat:la,lng:lg}};
+ const go=()=>{const v=document.getElementById('pickLoc').value;const c=parseLoc(v);if(!c){toast(/goo\.gl|maps\.app|apple\/p\//.test(v)?'هذا رابط مختصر لا يحمل الإحداثيات، انسخ الأرقام نفسها من خانة البحث':'لم أتعرّف على الإحداثيات، تأكد أنها مثل: 26.4701, 50.1238');return}on({lat:c.lat,lng:c.lng},'موقعي مفعّل');try{localStorage.setItem('eastMyLoc',JSON.stringify({...c,t:Date.now()}))}catch(e){}};
+ document.getElementById('pickGo').addEventListener('click',go);document.getElementById('pickLoc').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+ document.getElementById('pickLoc').addEventListener('paste',()=>setTimeout(()=>{if(parseLoc(document.getElementById('pickLoc').value))go()},50));
+ ps.addEventListener('change',()=>{const v=ps.value;if(!v)return;if(v==='h'){const h=REG[st.reg].home;on({lat:h.lat,lng:h.lng,n:h.n,full:h.full},'من '+h.n)}else{const p=P[+v];on({lat:p.lat,lng:p.lng,n:'أنت هنا',full:'«'+p.n+'»'},'عند '+p.n)}});
+ mb.addEventListener('click',()=>{
+  if(ME||!pk.hidden){off();return}
+  if(!navigator.geolocation){showPick();return}
+  mb.setAttribute('aria-busy','true');ml.textContent='جارٍ تحديد موقعك…';
+  navigator.geolocation.getCurrentPosition(pos=>{pk.hidden=true;on({lat:pos.coords.latitude,lng:pos.coords.longitude},'موقعي مفعّل')},()=>showPick(),{enableHighAccuracy:true,timeout:12000,maximumAge:60000})})}
+document.getElementById('sort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sort=b.dataset.v;render()});
+document.getElementById('src').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.src=b.dataset.v;render()});
+document.getElementById('vis').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.vis=b.dataset.v;render()});
+let dbRef=null;
+const persist=()=>{try{localStorage.setItem('eastVisited',JSON.stringify([...V]));localStorage.setItem('eastDeleted',JSON.stringify([...DL]))}catch(e){}
+  if(dbRef)Promise.resolve(dbRef.set({keys:[...V],del:[...DL],at:Date.now()})).catch(()=>{})};
+let tt=null;
+const toast=(msg,undo)=>{document.querySelector('.toast')?.remove();clearTimeout(tt);const t=document.createElement('div');t.className='toast';const sp=document.createElement('span');sp.textContent=msg;t.appendChild(sp);if(undo){const b=document.createElement('button');b.textContent='تراجع';b.onclick=()=>{undo();t.remove()};t.appendChild(b)}document.body.appendChild(t);tt=setTimeout(()=>t.remove(),5000)};
+listEl.addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;e.stopPropagation();const p=P[+b.dataset.d],k=key(p);
+  if(DL.has(k)){DL.delete(k);persist();render();toast('استُرجع «'+p.n+'» إلى القائمة')}
+  else{DL.add(k);if(hi===p.i)hi=-1;persist();render();toast('نُقل «'+p.n+'» إلى المحذوفات',()=>{DL.delete(k);persist();render()})}},true);
+listEl.addEventListener('click',e=>{const b=e.target.closest('.chk');if(!b)return;e.stopPropagation();const p=P[+b.dataset.v],k=key(p);const was=V.has(k);was?V.delete(k):V.add(k);persist();render();if(!was&&st.vis==='todo')toast('أُخفي «'+p.n+'» — تجده في «زرته»',()=>{V.delete(k);persist();render()})},true);
+
+const qEl=document.getElementById('q');qEl.addEventListener('input',()=>{st.q=qEl.value;drawList();drawMap()});
+svg.addEventListener('click',e=>{const c=e.target.closest('.dot');if(!c)return;hi=+c.dataset.i;drawList();drawMap();const el=document.getElementById('p'+hi);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})});
+listEl.addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(!c)return;hi=+c.dataset.i===hi?-1:+c.dataset.i;drawList();drawMap()});
+const ro=new ResizeObserver(()=>drawMap());ro.observe(fig);
+render();
+}
+</script>
+</body>
+</html>
