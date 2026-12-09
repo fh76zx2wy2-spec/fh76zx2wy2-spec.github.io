@@ -37,6 +37,8 @@ export default defineConfig({
         // الواجهة + الخطوط + الرسومات (مضمّنة في الحزمة) تُخزَّن للعمل دون اتصال
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
         maximumFileSizeToCacheInBytes: 3_000_000,
+        // صفحة الرحلة مستقلة عن 45/4 ولا تُخزَّن في كاشه
+        globIgnores: ['rihla-12a20b93/**'],
       },
     }),
   ],
