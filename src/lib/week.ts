@@ -72,16 +72,17 @@ export function attendanceWeekInfo(visits: GymVisit[], weekStart: string): Atten
  * - null إذا اكتملت الأيام الأربعة.
  */
 export function suggestedDay(info: WeekInfo, sessions: Session[] = []): DayId | null {
-  if (info.doneDays.size === 0 && info.counted.length === 0) {
-    const last = sessions
-      .filter((s) => isCounted(s) && s.workout_day && s.date < info.weekStart)
-      .sort((a, b) => b.started_at.localeCompare(a.started_at))[0];
-    if (last?.workout_day) {
-      const idx = DAYS.findIndex((d) => d.id === last.workout_day);
-      if (idx >= 0) return DAYS[(idx + 1) % DAYS.length].id;
-    }
+  // نقطة بداية الأسبوع: اليوم التالي لآخر يوم أُنجز قبل هذا الأسبوع (أو اليوم 1 إن لم يوجد)،
+  // ثم يدور الترتيب منها: من توقف عند 2 يكون أسبوعه 3 ← 4 ← 1 ← 2.
+  const last = sessions
+    .filter((s) => isCounted(s) && s.workout_day && s.date < info.weekStart)
+    .sort((a, b) => b.started_at.localeCompare(a.started_at))[0];
+  const lastIdx = last?.workout_day ? DAYS.findIndex((d) => d.id === last.workout_day) : -1;
+  const start = lastIdx >= 0 ? (lastIdx + 1) % DAYS.length : 0;
+  for (let i = 0; i < DAYS.length; i++) {
+    const d = DAYS[(start + i) % DAYS.length];
+    if (!info.doneDays.has(d.id)) return d.id;
   }
-  for (const d of DAYS) if (!info.doneDays.has(d.id)) return d.id;
   return null;
 }
 

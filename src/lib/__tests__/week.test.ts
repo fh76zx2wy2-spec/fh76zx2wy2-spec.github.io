@@ -44,6 +44,18 @@ describe('week', () => {
     const extraOnly = [mk(W, 1), mk('2026-09-15', 2), mk('2026-09-16', null, 'extra')];
     expect(suggestedDay(weekInfo(extraOnly, N), extraOnly)).toBe(3);
     expect(suggestedDay(weekInfo([], N), [])).toBe(1);
+    // توقف عند 2 ← الأسبوع التالي: 3 ثم 4 ثم 1 ثم 2
+    const p2 = [mk(W, 1), mk('2026-09-15', 2)];
+    const seq: (number | null)[] = [];
+    let all = [...p2];
+    const dates = ['2026-09-20', '2026-09-22', '2026-09-23', '2026-09-25'];
+    for (const date of dates) {
+      const d = suggestedDay(weekInfo(all, N), all);
+      seq.push(d);
+      all = [...all, mk(date, d as 1 | 2 | 3 | 4)];
+    }
+    expect(seq).toEqual([3, 4, 1, 2]);
+    expect(suggestedDay(weekInfo(all, N), all)).toBeNull();
   });
   it('الأسبوع الجديد يبدأ من 0 ولا يمسّ السجل', () => {
     const all = [mk(W, 1), mk('2026-09-14', 2)];
