@@ -444,6 +444,10 @@ details.card > summary::-webkit-details-marker { display: none; }
 .buddy-react-btn { flex: none; min-height: 38px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); font-weight: 800; font-size: 12px; transition: transform .18s, border-color .2s; }
 .buddy-react-btn:active { transform: scale(.96); }
 .buddy-react-btn:disabled { opacity: .45; }
+.buddy-compose { display: flex; gap: 6px; margin-top: 8px; }
+.buddy-compose input { flex: 1; min-width: 0; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font: inherit; font-size: 16px; }
+.buddy-compose input:focus { outline: none; border-color: var(--accent); }
+.buddy-compose-send { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 .exit-summary-sheet { display: flex; flex-direction: column; gap: 12px; }
 .exit-summary-card { overflow: hidden; position: relative; padding: 22px 20px; border-radius: 24px; color: #fff; background: linear-gradient(145deg, #467F94, #5598B0 55%, #1AA5C8); box-shadow: 0 18px 44px -26px rgba(26,165,200,.62); }

@@ -272,7 +272,8 @@ export default {
 
     if (body?.action === 'buddy-reaction') {
       const kind = String(body.kind ?? '');
-      const label = REACTIONS[kind];
+      const custom = kind === 'custom' ? String(body.text ?? '').replace(/\s+/g, ' ').trim().slice(0, 120) : '';
+      const label = custom || REACTIONS[kind];
       if (!label) return json({ error: 'invalid_reaction' }, 400);
       const delivered = await sendToUser(buddy.id, { title: `45/4 · ${sender} يشجّعك`, body: `${sender}: ${label}`, tag: `reaction-${Date.now()}`, url: '/' });
       return json({ ok: true, delivered });

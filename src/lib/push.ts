@@ -122,3 +122,7 @@ export async function notifyBuddyFourOfFour(weekStart: string): Promise<number> 
 export async function notifyBuddyReaction(kind: string): Promise<number> {
   return invokePush({ action: 'buddy-reaction', kind });
 }
+
+export async function notifyBuddyMessage(text: string): Promise<number> {
+  return invokePush({ action: 'buddy-reaction', kind: 'custom', text });
+}

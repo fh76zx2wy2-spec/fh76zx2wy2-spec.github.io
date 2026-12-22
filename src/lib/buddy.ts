@@ -48,6 +48,15 @@ export interface BuddyReaction {
   sender_name: string;
   kind: BuddyReactionKind;
   created_at: string;
+  /** عبارة كتبها المرسل بنفسه (إن وجدت) — تُعرض بدل العبارة الجاهزة */
+  message?: string | null;
+}
+
+export const BUDDY_MESSAGE_MAX = 120;
+
+/** نص التشجيع للعرض: العبارة المكتوبة إن وجدت، وإلا العبارة الجاهزة */
+export function reactionText(r: Pick<BuddyReaction, 'kind' | 'message'>): string {
+  return r.message?.trim() || BUDDY_REACTION_LABEL[r.kind] || '👏';
 }
 
 export const BUDDY_REACTION_LABEL: Record<BuddyReactionKind, string> = {
@@ -84,7 +93,9 @@ export function useBuddy() {
   const [reactions, setReactions] = useState<BuddyReaction[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [sending, setSending] = useState<BuddyReactionKind | null>(null);
+  const [sending, setSending] = useState<BuddyReactionKind | 'custom' | null>(null);
+  /** تظهر خانة العبارة المكتوبة فقط بعد تثبيت تحديث قاعدة البيانات */
+  const [canMessage, setCanMessage] = useState(false);
 
   const refresh = useCallback(async () => {
     if (!supabase || !user) {
@@ -121,7 +132,15 @@ export function useBuddy() {
         avatar_url: await signedAvatarUrl(x.avatar_path ?? null, x.email),
       })));
       setStats(withAvatars);
-      setReactions((r.data ?? []) as BuddyReaction[]);
+      let list = (r.data ?? []) as BuddyReaction[];
+      // العبارات المكتوبة تُجلب بدالة مستقلة؛ إن لم تتوفر يبقى العرض بالعبارات الجاهزة
+      const m = await supabase.rpc('get_buddy_reaction_messages', { p_ids: list.map((x) => x.id) });
+      setCanMessage(!m.error);
+      if (!m.error && Array.isArray(m.data)) {
+        const byId = new Map((m.data as { id: string; message: string | null }[]).map((x) => [x.id, x.message]));
+        list = list.map((x) => ({ ...x, message: byId.get(x.id) ?? null }));
+      }
+      setReactions(list);
       setError(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -149,6 +168,21 @@ export function useBuddy() {
     }
   }, [refresh]);
 
+  const sendMessage = useCallback(async (text: string): Promise<string> => {
+    if (!supabase) throw new Error('الخدمة غير مهيأة');
+    const clean = text.replace(/\s+/g, ' ').trim().slice(0, BUDDY_MESSAGE_MAX);
+    if (!clean) throw new Error('empty');
+    setSending('custom');
+    try {
+      const { data, error: sendError } = await supabase.rpc('send_buddy_message', { p_text: clean });
+      if (sendError) throw sendError;
+      await refresh();
+      return String(data ?? 'الفريق');
+    } finally {
+      setSending(null);
+    }
+  }, [refresh]);
+
   const me = useMemo(
     () => stats.find((s) => s.email.toLowerCase() === user?.email.toLowerCase()) ?? null,
     [stats, user],
@@ -159,5 +193,5 @@ export function useBuddy() {
   );
   const buddy = others[0] ?? null;
 
-  return { me, buddy, others, stats, reactions, latestReaction: reactions[0] ?? null, loading, error, sending, refresh, sendReaction };
+  return { me, buddy, others, stats, reactions, latestReaction: reactions[0] ?? null, loading, error, sending, canMessage, refresh, sendReaction, sendMessage };
 }

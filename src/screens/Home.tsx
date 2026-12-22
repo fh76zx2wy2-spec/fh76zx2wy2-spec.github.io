@@ -14,12 +14,12 @@ import { Icon } from '../components/Icon';
 import { Illustration } from '../components/Illustration';
 import { DayPickerSheet, ExtraSheet, ShortSheet, dayIllustrations } from '../components/pickers';
 import { durationLabel, timeLabel } from '../lib/format';
-import { BUDDY_REACTION_LABEL, useBuddy, type BuddyReactionKind, type BuddyStat } from '../lib/buddy';
+import { BUDDY_MESSAGE_MAX, BUDDY_REACTION_LABEL, reactionText, useBuddy, type BuddyReactionKind, type BuddyStat } from '../lib/buddy';
 import { MemberSummarySheet } from '../components/MemberSummarySheet';
 import { buildAchievements } from '../lib/achievements';
 import { dayIcon } from '../lib/profile';
 import { useMyTeamProfile } from '../lib/teamProfile';
-import { enablePush, getPushState, notifyBuddyArrival, notifyBuddyFourOfFour, notifyBuddyLeft, notifyBuddyReaction, type PushState } from '../lib/push';
+import { enablePush, getPushState, notifyBuddyArrival, notifyBuddyFourOfFour, notifyBuddyLeft, notifyBuddyMessage, notifyBuddyReaction, type PushState } from '../lib/push';
 import { downloadGymSummaryCard, shareGymSummary, type GymSummaryShare } from '../lib/shareCard';
 import { useSportActivities, sportLabel } from '../lib/sportActivities';
 import { SportActivitySheet } from '../components/SportActivitySheet';
@@ -61,6 +61,7 @@ export default function Home() {
   const [lastExitId, setLastExitId] = useState<string | null>(null);
   const { toast } = useToast();
   const buddy = useBuddy();
+  const [buddyText, setBuddyText] = useState('');
 
   const myProfile = useMyTeamProfile();
   const name = myProfile.display_name || ACTIVE_PROGRAM.defaultName;
@@ -173,6 +174,19 @@ export default function Home() {
       toast(`أرسلت ${BUDDY_REACTION_LABEL[kind]} إلى ${who}`);
     } catch {
       toast('تعذّر إرسال التشجيع الآن');
+    }
+  };
+
+  const sendBuddyMessage = async () => {
+    const text = buddyText.replace(/\s+/g, ' ').trim();
+    if (!text) return;
+    try {
+      const who = await buddy.sendMessage(text);
+      setBuddyText('');
+      try { await notifyBuddyMessage(text); } catch { /* تبقى العبارة داخل 45/4 حتى لو تعذّر Push */ }
+      toast(`أرسلت عبارتك إلى ${who}`);
+    } catch {
+      toast('تعذّر إرسال العبارة الآن');
     }
   };
 
@@ -579,7 +593,7 @@ export default function Home() {
 
         {buddy.latestReaction && (
           <div className="buddy-received">
-            {buddy.latestReaction.sender_name} أرسل لك: {BUDDY_REACTION_LABEL[buddy.latestReaction.kind]}
+            {buddy.latestReaction.sender_name} أرسل لك: {reactionText(buddy.latestReaction)}
           </div>
         )}
 
@@ -628,6 +642,20 @@ export default function Home() {
                 </button>
               ))}
             </div>
+            {buddy.canMessage && <form className="buddy-compose" onSubmit={(e) => { e.preventDefault(); void sendBuddyMessage(); }}>
+              <input
+                type="text"
+                value={buddyText}
+                onChange={(e) => setBuddyText(e.target.value.slice(0, BUDDY_MESSAGE_MAX))}
+                placeholder="أو اكتب عبارتك…"
+                maxLength={BUDDY_MESSAGE_MAX}
+                enterKeyHint="send"
+                aria-label="عبارة تشجيع مخصصة"
+              />
+              <button type="submit" className="buddy-react-btn buddy-compose-send" disabled={!!buddy.sending || !buddyText.trim()}>
+                {buddy.sending === 'custom' ? '…' : 'إرسال'}
+              </button>
+            </form>}
             <div className="buddy-privacy">{myProfile.is_admin ? 'بصفتك الأدمن ترى كل الأعضاء. الأوزان والقياسات تبقى خاصة بكل حساب.' : 'هذه المنافسة خاصة بينك وبين زياد فقط. لا تظهر لك حسابات الأعضاء الآخرين، ولا تظهر بياناتك لهم.'}</div>
           </>
         )}
