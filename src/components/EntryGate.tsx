@@ -66,7 +66,7 @@ export function EntryGate({ onEnter }: { onEnter: () => void }) {
           <section className="release-modal" role="dialog" aria-modal="true" aria-labelledby="release-modal-title" dir="rtl">
             <div className="release-modal-icon" aria-hidden="true">🎉</div>
             <div className="release-modal-overline">تحديث 45/4 · الإصدار {RELEASE_INFO.version}</div>
-            <h1 id="release-modal-title">45/4 صار أقوى! 🔥</h1>
+            <h1 id="release-modal-title">{RELEASE_INFO.title}</h1>
             <p className="release-modal-intro">غيّرنا تمارينك للأفضل: مقاومة بوزن الجسم وإطالات متنوعة، مختارة لعضلات كل يوم. وش الجديد؟ شوف بنفسك!</p>
             <ul className="release-modal-list">
               {RELEASE_INFO.features.map((feature) => (
