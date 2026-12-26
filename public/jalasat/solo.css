@@ -1,0 +1,20 @@
+/* نسخة الجلسات: صفحة واحدة دون قائمة جانبية، وأزرار الدوائر. */
+.solo-app .main{margin-right:0!important;width:100%!important;padding-bottom:40px!important}
+.solo-app .content{max-width:1080px}
+.muted{color:var(--muted);font-size:12px}
+.circuit-chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.circuit-chip{font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid #c9d6cf;background:#fff;color:#2f4a40;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.circuit-chip small{font-size:11px;opacity:.7;font-variant-numeric:tabular-nums}
+.circuit-chip.on{background:#087967;border-color:#087967;color:#fff}
+.circuit-chip.on small{opacity:.9}
+.circuit-tag{display:inline-block;font-size:11px;font-weight:600;color:#7a5f1c;background:#f6efdc;border-radius:999px;padding:2px 9px;margin-inline-start:6px;vertical-align:middle}
+.circuit-add{display:flex;gap:8px;margin-top:12px}
+.circuit-add .input{min-height:36px;flex:1}
+.solo-app .case-row{grid-template-columns:96px minmax(0,1fr)}
+.solo-app .cases-list{margin-top:14px}
+.choose-card .hint{margin:0 0 6px}
+[data-theme="dark"] .circuit-chip{background:#13201d;border-color:#2b3b37;color:#cfe2db}
+[data-theme="dark"] .circuit-chip.on{background:#0d8c77;border-color:#0d8c77;color:#fff}
+[data-theme="dark"] .circuit-tag{background:#2c2614;color:#e3cd8b}
+@media(max-width:760px){.solo-app .case-row{grid-template-columns:78px minmax(0,1fr)}.circuit-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.circuit-chip{flex:0 0 auto}}
+.attach-badge[hidden]{display:none!important}

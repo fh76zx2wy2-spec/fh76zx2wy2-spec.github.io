@@ -8,7 +8,7 @@ declare const self: ServiceWorkerGlobalScope & {
   __WB_MANIFEST: Array<string | { url: string; revision: string | null }>;
 };
 
-const CASE_REGISTER_PATH = /^\/case-register(?:\/|$)/;
+const CASE_REGISTER_PATH = /^\/(?:case-register|jalasat)(?:\/|$)/;
 
 // كل كاشات 45/4 تحمل prefix واضحًا ولا تُستخدم ككاش عام لباقي github.io.
 setCacheNameDetails({ prefix: '45-4', precache: 'precache', runtime: 'runtime', suffix: 'v1' });

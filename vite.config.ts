@@ -36,6 +36,7 @@ export default defineConfig({
       injectManifest: {
         // الواجهة + الخطوط + الرسومات (مضمّنة في الحزمة) تُخزَّن للعمل دون اتصال
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
+        globIgnores: ['jalasat/**'],
         maximumFileSizeToCacheInBytes: 3_000_000,
       },
     }),
