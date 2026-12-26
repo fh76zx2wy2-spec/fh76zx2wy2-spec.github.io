@@ -286,6 +286,7 @@ function settingsModal(){
   <div class="settings-row"><span>المظهر</span>${seg('theme',d.theme,[['auto','حسب الجهاز'],['light','فاتح'],['dark','ليلي']])}</div>
   <div class="settings-row"><span>التصميم</span>${seg('design',d.design,[['glass','زجاجي'],['classic','كلاسيكي']])}</div>
   <div class="settings-row"><span>حجم الخط</span>${seg('scale',d.scale,[['small','صغير'],['normal','عادي'],['large','كبير']])}</div>
+  <div class="settings-row"><span>الخروج التلقائي بعد عدم الاستخدام</span>${seg('lock',String(lockHours()),[['4','4 ساعات'],['6','6 ساعات'],['8','8 ساعات']])}</div>
   <div class="settings-row"><span>مدينة أذان الظهر</span><select class="field" data-city>${Object.entries(CITIES).map(([k,[n]])=>`<option value="${k}" ${state.account?.city===k?'selected':''}>${n}</option>`).join('')}</select></div>
  </section>
  <section class="settings-group settings-actions"><h3>الحساب</h3>
@@ -348,7 +349,7 @@ document.addEventListener('click',e=>{
  if(t.closest('.att-add'))return;
  const tab=t.closest('[data-day-tab]');if(tab){state.filterDate=tab.dataset.dayTab;render(true);return;}
  const ch=t.closest('[data-circuit]');if(ch){state.circuit=ch.dataset.circuit;try{localStorage.setItem(CIRCUIT_KEY,state.circuit);}catch{}render(true);return;}
- const st=t.closest('[data-setting]');if(st){window.organizerDisplay?.set({[st.dataset.setting]:st.dataset.value});render(true);return;}
+ const st=t.closest('[data-setting]');if(st&&st.dataset.setting==='lock'){try{localStorage.setItem(LOCK_KEY,st.dataset.value);}catch{}render(true);return;}if(st){window.organizerDisplay?.set({[st.dataset.setting]:st.dataset.value});render(true);return;}
  const a=t.closest('[data-action]')?.dataset.action;
  if(a==='close-detail'||t.matches('[data-detail-backdrop]')){state.detailId=null;render(true);return;}
  if(a==='close-settings'||t.matches('[data-settings-backdrop]')){state.settingsOpen=false;render(true);return;}
@@ -388,7 +389,7 @@ async function login(f){
  try{
   const {data,error}=await state.client.functions.invoke('solo-auth',{body:{username:f.elements.username.value.trim().toLowerCase(),password:latinDigits(f.elements.password.value)}});
   if(error){const s=error.context?.status;throw new Error(s===429?'محاولات كثيرة. انتظر خمس دقائق ثم حاول.':s===401?'اسم الدخول أو رمز المرور غير صحيح.':'تعذّر الدخول. تحقق من الاتصال.');}
-  await state.client.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
+  seenAt=0;markActive();await state.client.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
  }catch(err){formError(f,err.message);}
  finally{state.authBusy=false;b.disabled=false;}
 }
@@ -401,7 +402,7 @@ async function setup(f){
   const {data,error}=await state.client.functions.invoke('solo-auth',{body:{action:'setup',token:state.setupToken,password:p}});
   if(error){const s=error.context?.status;throw new Error(s===409?'الحساب مجهّز مسبقًا. ادخل باسم الدخول ورمز المرور.':s===400?'الرابط غير صالح أو استُعمل من قبل.':'تعذّر التجهيز. تحقق من الاتصال.');}
   state.setupToken=null;history.replaceState(null,'',location.pathname);
-  if(data.access_token)await state.client.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
+  if(data.access_token){seenAt=0;markActive();}if(data.access_token)await state.client.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
   notify(`تم تجهيز الحساب. اسم الدخول: ${data.username}`,'success');
  }catch(err){formError(f,err.message);}
  finally{state.authBusy=false;b.disabled=false;}
@@ -465,6 +466,19 @@ setInterval(()=>{const m=riyadhMinutes();if(m!==lastMinute&&ready()&&!state.deta
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ready()){void loadAll().then(()=>render());}});
 setInterval(()=>{if(document.visibilityState==='visible'&&ready())void loadAll().then(()=>render());},5*60000);
 
+
+// ===== القفل بعد عدم الاستخدام (لهذا الجهاز): 4 أو 6 أو 8 ساعات، والأصل 4 =====
+const LOCK_KEY='jalasat-lock-hours',SEEN_KEY='jalasat-last-active';
+const lockHours=()=>{try{const v=+localStorage.getItem(LOCK_KEY);return [4,6,8].includes(v)?v:4;}catch{return 4;}};
+const lastActive=()=>{try{return +localStorage.getItem(SEEN_KEY)||0;}catch{return 0;}};
+let seenAt=0;
+function markActive(){const n=Date.now();if(n-seenAt<30000)return;seenAt=n;try{localStorage.setItem(SEEN_KEY,String(n));}catch{}}
+function idleExpired(){const l=lastActive();return !!l&&Date.now()-l>lockHours()*36e5;}
+async function checkIdle(){if(state.user&&idleExpired()){try{localStorage.removeItem(SEEN_KEY);}catch{}await logout();notify('انتهت مدة الدخول لعدم الاستخدام. ادخل من جديد.');}}
+for(const ev of ['pointerdown','keydown','touchstart'])document.addEventListener(ev,()=>{if(state.user)markActive();},{passive:true,capture:true});
+setInterval(()=>{void checkIdle();},60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')void checkIdle();});
+
 async function boot(){
  const m=/[#&]setup=([\w-]{10,100})/.exec(location.hash);if(m)state.setupToken=m[1];
  if(window.__demo){await window.__demo(state);state.booting=false;render(true);return;}
@@ -473,7 +487,8 @@ async function boot(){
   state.client=window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabasePublishableKey,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'jalasat-auth'}});
   const {data:{session}}=await state.client.auth.getSession();
   state.user=session?.user||null;
-  if(state.user)await afterLogin();
+  if(state.user&&idleExpired()){await state.client.auth.signOut({scope:'local'});state.user=null;try{localStorage.removeItem(SEEN_KEY);}catch{}}
+  if(state.user){markActive();await afterLogin();}
   state.booting=false;render(true);
   state.client.auth.onAuthStateChange((ev,s)=>{const old=state.user?.id;state.user=s?.user||null;if(state.user?.id!==old){state.account=null;state.cases=[];dayOutcomes.date=null;if(state.user){state.booting=true;render(true);void afterLogin().finally(()=>{state.booting=false;render(true);});}else render(true);}});
  }catch(e){releaseSplash();app.innerHTML=`<div class="empty" style="min-height:90vh"><b>تعذّر تشغيل الموقع</b><p>${esc(e.message)}. تحقق من الاتصال بالإنترنت.</p></div>`;}
