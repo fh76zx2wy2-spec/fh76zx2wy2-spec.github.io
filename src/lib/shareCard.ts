@@ -34,7 +34,7 @@ export function downloadGymSummaryCard(s: GymSummaryShare) {
   ctx.textAlign = 'right';
   const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
   bg.addColorStop(0, '#F4F7F8');
-  bg.addColorStop(1, '#E9EFF2');
+  bg.addColorStop(1, '#EDF3E8');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 1080, 1350);
 
@@ -43,21 +43,21 @@ export function downloadGymSummaryCard(s: GymSummaryShare) {
   ctx.roundRect(90, 90, 900, 1170, 54);
   ctx.fill();
 
-  ctx.fillStyle = '#182024';
+  ctx.fillStyle = '#10201A';
   ctx.font = '700 64px system-ui, -apple-system, sans-serif';
   ctx.fillText('45/4', 900, 205);
   ctx.font = '700 48px system-ui, -apple-system, sans-serif';
   ctx.fillText(`الكوتش / ${s.coach}`, 900, 310);
 
-  ctx.fillStyle = '#5598B0';
+  ctx.fillStyle = '#0F6B4C';
   ctx.font = '400 34px system-ui, -apple-system, sans-serif';
   ctx.fillText(s.dateLabel, 900, 372);
 
-  ctx.fillStyle = '#182024';
+  ctx.fillStyle = '#10201A';
   ctx.font = '800 96px system-ui, -apple-system, sans-serif';
   ctx.fillText(s.durationLabel, 900, 560);
   ctx.font = '500 34px system-ui, -apple-system, sans-serif';
-  ctx.fillStyle = '#5598B0';
+  ctx.fillStyle = '#0F6B4C';
   ctx.fillText('وقت النادي', 900, 615);
 
   const rows: [string, string][] = [];
@@ -66,23 +66,23 @@ export function downloadGymSummaryCard(s: GymSummaryShare) {
   rows.push(['إنجاز الأسبوع', `${s.weekCount}/4`]);
   rows.forEach(([label, value], i) => {
     const y = 770 + i * 140;
-    ctx.fillStyle = '#E9EFF2';
+    ctx.fillStyle = '#EDF3E8';
     ctx.beginPath();
     ctx.roundRect(180, y - 78, 720, 104, 26);
     ctx.fill();
-    ctx.fillStyle = '#5598B0';
+    ctx.fillStyle = '#0F6B4C';
     ctx.font = '500 32px system-ui, -apple-system, sans-serif';
     ctx.fillText(label, 850, y - 12);
-    ctx.fillStyle = '#182024';
+    ctx.fillStyle = '#10201A';
     ctx.textAlign = 'left';
     ctx.font = '800 44px system-ui, -apple-system, sans-serif';
     ctx.fillText(value, 230, y - 12);
     ctx.textAlign = 'right';
   });
 
-  ctx.fillStyle = '#5598B0';
+  ctx.fillStyle = '#0F6B4C';
   ctx.font = '500 28px system-ui, -apple-system, sans-serif';
-  ctx.fillStyle = '#1AA5C8';
+  ctx.fillStyle = '#16915F';
   ctx.fillText('جلسة واحدة أفضل من لا شيء.', 900, 1190);
 
   const a = document.createElement('a');

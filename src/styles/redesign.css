@@ -171,3 +171,18 @@ h1, h2, h3, .card-title, .section-title { font-family: var(--font-display); font
 .nav a .pill { background: color-mix(in srgb, var(--volt) 70%, transparent); }
 :root[data-theme='dark'] .nav a[aria-current='page'] { color: var(--volt); }
 :root[data-theme='dark'] .nav a .pill { background: rgba(212, 240, 74, .16); }
+
+/* ---------- بقايا الأزرق: بطاقة تمرين اليوم، رأس الجلسة، ملخص الخروج ---------- */
+:root { --cold-bg: var(--cold-soft); }
+::selection { background: color-mix(in srgb, var(--volt) 55%, transparent); }
+.ticket { box-shadow: none; }
+.ticket-top,
+.ticket-top.cold,
+:root[data-theme='dark'] .ticket-top,
+:root[data-theme='dark'] .ticket-top.cold { background: var(--hero); }
+.ticket-blob { background: rgba(255, 255, 255, .06); }
+.ticket-eyebrow { color: var(--volt); opacity: 1; font-weight: 700; }
+.ticket-title { font-weight: 900; }
+.ticket-stripe { color: var(--volt); opacity: .55; }
+.live-head { background: var(--hero); box-shadow: none; }
+.exit-summary-card { background: var(--hero); box-shadow: none; }
