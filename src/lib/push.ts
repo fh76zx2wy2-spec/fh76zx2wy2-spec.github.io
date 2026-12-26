@@ -119,10 +119,10 @@ export async function notifyBuddyFourOfFour(weekStart: string): Promise<number> 
   return invokePush({ action: 'buddy-4of4', weekStart });
 }
 
-export async function notifyBuddyReaction(kind: string): Promise<number> {
-  return invokePush({ action: 'buddy-reaction', kind });
+export async function notifyBuddyReaction(kind: string, to?: string | null): Promise<number> {
+  return invokePush({ action: 'buddy-reaction', kind, ...(to ? { to } : {}) });
 }
 
-export async function notifyBuddyMessage(text: string): Promise<number> {
-  return invokePush({ action: 'buddy-reaction', kind: 'custom', text });
+export async function notifyBuddyMessage(text: string, to?: string | null): Promise<number> {
+  return invokePush({ action: 'buddy-reaction', kind: 'custom', text, ...(to ? { to } : {}) });
 }

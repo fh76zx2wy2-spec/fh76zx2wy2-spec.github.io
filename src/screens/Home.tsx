@@ -62,6 +62,8 @@ export default function Home() {
   const { toast } = useToast();
   const buddy = useBuddy();
   const [buddyText, setBuddyText] = useState('');
+  /** للأدمن: إرسال لعضو واحد بدل الجميع (null = الكل) */
+  const [buddyTo, setBuddyTo] = useState<string | null>(null);
 
   const myProfile = useMyTeamProfile();
   const name = myProfile.display_name || ACTIVE_PROGRAM.defaultName;
@@ -169,8 +171,8 @@ export default function Home() {
   };
   const sendBuddyReaction = async (kind: BuddyReactionKind) => {
     try {
-      const who = await buddy.sendReaction(kind);
-      try { await notifyBuddyReaction(kind); } catch { /* يبقى التشجيع داخل 45/4 حتى لو تعذّر Push */ }
+      const who = await buddy.sendReaction(kind, buddyTo);
+      try { await notifyBuddyReaction(kind, buddyTo); } catch { /* يبقى التشجيع داخل 45/4 حتى لو تعذّر Push */ }
       toast(`أرسلت ${BUDDY_REACTION_LABEL[kind]} إلى ${who}`);
     } catch {
       toast('تعذّر إرسال التشجيع الآن');
@@ -181,9 +183,9 @@ export default function Home() {
     const text = buddyText.replace(/\s+/g, ' ').trim();
     if (!text) return;
     try {
-      const who = await buddy.sendMessage(text);
+      const who = await buddy.sendMessage(text, buddyTo);
       setBuddyText('');
-      try { await notifyBuddyMessage(text); } catch { /* تبقى العبارة داخل 45/4 حتى لو تعذّر Push */ }
+      try { await notifyBuddyMessage(text, buddyTo); } catch { /* تبقى العبارة داخل 45/4 حتى لو تعذّر Push */ }
       toast(`أرسلت عبارتك إلى ${who}`);
     } catch {
       toast('تعذّر إرسال العبارة الآن');
@@ -635,6 +637,20 @@ export default function Home() {
                 return `${leaders.map((m) => m.user_id === buddyMe.user_id ? 'أنت' : m.display_name).join(' و')} في الصدارة بـ ${max}/4 🔥`;
               })()}
             </div>
+            {myProfile.is_admin && buddy.canMessage && (() => {
+              const mates = teamStats.filter((m) => m.user_id !== buddyMe.user_id && !m.user_id.startsWith('pending:'));
+              if (mates.length < 2) return null;
+              return (
+                <div className="buddy-to" role="radiogroup" aria-label="إرسال التشجيع إلى">
+                  <span className="buddy-to-label">إلى</span>
+                  {[{ id: null as string | null, label: 'الكل' }, ...mates.map((m) => ({ id: m.user_id as string | null, label: m.display_name }))].map((o) => (
+                    <button key={o.id ?? 'all'} type="button" role="radio" aria-checked={buddyTo === o.id} className={`buddy-to-chip ${buddyTo === o.id ? 'on' : ''}`} onClick={() => setBuddyTo(o.id)}>
+                      {o.label}
+                    </button>
+                  ))}
+                </div>
+              );
+            })()}
             <div className="buddy-actions buddy-actions-many">
               {(['kfu','fire','beatme','yourturn','beast4'] as BuddyReactionKind[]).map((kind) => (
                 <button key={kind} type="button" className="buddy-react-btn" disabled={!!buddy.sending} onClick={() => void sendBuddyReaction(kind)}>

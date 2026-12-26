@@ -186,3 +186,10 @@ h1, h2, h3, .card-title, .section-title { font-family: var(--font-display); font
 .ticket-stripe { color: var(--volt); opacity: .55; }
 .live-head { background: var(--hero); box-shadow: none; }
 .exit-summary-card { background: var(--hero); box-shadow: none; }
+
+/* ---------- اختيار المستلم (للأدمن) ---------- */
+.buddy-to { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-top: 10px; }
+.buddy-to::-webkit-scrollbar { display: none; }
+.buddy-to-label { flex: none; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.buddy-to-chip { flex: none; min-height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font-weight: 700; font-size: 12.5px; color: var(--ink); }
+.buddy-to-chip.on { background: var(--cold); border-color: var(--cold); color: #fff; }

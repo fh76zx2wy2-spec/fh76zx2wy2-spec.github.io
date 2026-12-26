@@ -155,11 +155,14 @@ export function useBuddy() {
     return () => window.clearInterval(timer);
   }, [refresh]);
 
-  const sendReaction = useCallback(async (kind: BuddyReactionKind): Promise<string> => {
+  /** to: معرّف عضو واحد (للأدمن فقط)؛ بدونه تذهب للجميع كما كانت */
+  const sendReaction = useCallback(async (kind: BuddyReactionKind, to?: string | null): Promise<string> => {
     if (!supabase) throw new Error('الخدمة غير مهيأة');
     setSending(kind);
     try {
-      const { data, error: sendError } = await supabase.rpc('send_buddy_reaction', { p_kind: kind });
+      const { data, error: sendError } = to
+        ? await supabase.rpc('send_buddy_to', { p_kind: kind, p_text: null, p_receiver: to })
+        : await supabase.rpc('send_buddy_reaction', { p_kind: kind });
       if (sendError) throw sendError;
       await refresh();
       return String(data ?? 'الفريق');
@@ -168,13 +171,15 @@ export function useBuddy() {
     }
   }, [refresh]);
 
-  const sendMessage = useCallback(async (text: string): Promise<string> => {
+  const sendMessage = useCallback(async (text: string, to?: string | null): Promise<string> => {
     if (!supabase) throw new Error('الخدمة غير مهيأة');
     const clean = text.replace(/\s+/g, ' ').trim().slice(0, BUDDY_MESSAGE_MAX);
     if (!clean) throw new Error('empty');
     setSending('custom');
     try {
-      const { data, error: sendError } = await supabase.rpc('send_buddy_message', { p_text: clean });
+      const { data, error: sendError } = to
+        ? await supabase.rpc('send_buddy_to', { p_kind: 'kfu', p_text: clean, p_receiver: to })
+        : await supabase.rpc('send_buddy_message', { p_text: clean });
       if (sendError) throw sendError;
       await refresh();
       return String(data ?? 'الفريق');

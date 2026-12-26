@@ -347,7 +347,9 @@ export default {
       const label = custom || REACTIONS[kind];
       if (!label) return json({ error: 'invalid_reaction' }, 400);
       let delivered = 0;
-      for (const mate of teammates) delivered += await sendToUser(mate.user_id, { title: `45/4 · ${sender} يشجّعك`, body: `${sender}: ${label}`, tag: `reaction-${Date.now()}-${mate.user_id}`, url: '/' });
+      const to = String(body.to ?? '');
+      const targets = to ? teammates.filter((m) => m.user_id === to) : teammates;
+      for (const mate of targets) delivered += await sendToUser(mate.user_id, { title: `45/4 · ${sender} يشجّعك`, body: `${sender}: ${label}`, tag: `reaction-${Date.now()}-${mate.user_id}`, url: '/' });
       return json({ ok: true, delivered });
     }
 
