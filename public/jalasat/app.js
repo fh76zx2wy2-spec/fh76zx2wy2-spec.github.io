@@ -2,6 +2,8 @@
 // كل البيانات في جداول خاصة بالحساب (RLS)، ولا يُرسل شيء إلى أي جهة أخرى.
 const CONFIG=window.APP_CONFIG||{};
 const APP_NAME='المُــنـظِّـم';
+const RIGHTS='حقوق: زياد بن محمد';
+const rightsFoot=()=>`<footer class="rights-foot">© ${RIGHTS}</footer>`;
 const KSA='Asia/Riyadh';
 const $=s=>document.querySelector(s);
 const app=$('#app');
@@ -255,8 +257,8 @@ function circuitChips(){
 }
 function shell(){
  const today=todayRiyadh(),list=dayList();
- return `<div class="app circuit-app solo-app"><main class="main"><header class="topbar ministry-top"><div class="topbar-heading"><div class="topbar-title">${APP_NAME}</div>${state.account?.display_name?`<div class="topbar-greet">مرحبًا فضيلة الشيخ <b>${esc(state.account.display_name)}</b></div>`:''}<div class="topbar-date">${hijriShort(today)} <span class="date-greg"><span>·</span> ${gregorian(today)}</span> <span>·</span> <time class="topbar-clock" data-riyadh-clock dir="ltr">${riyadhClock()}</time></div></div><div class="toolbar"><button class="icon-button" data-action="refresh" title="تحديث" aria-label="تحديث">↻</button><button class="icon-button" data-action="open-settings" title="الإعدادات" aria-label="الإعدادات">⚙</button></div></header>
- <div class="content">${state.booting?'<div class="card empty"><span class="load-spin">◌</span></div>':`<div class="section-head"><h2>الجلسات</h2><span class="hint">${esc(hijriLong(state.filterDate))}</span></div>${dayTabs()}${circuitChips()}<div class="cases-list">${casesList(list)}</div>`}</div></main></div>${state.detailId?detailModal():''}${state.settingsOpen?settingsModal():''}${state.attachOpen?attachmentsModal():''}`;
+ return `<div class="app circuit-app solo-app"><main class="main"><header class="topbar ministry-top"><div class="topbar-heading"><div class="topbar-title">${APP_NAME}</div>${state.account?.display_name?`<div class="topbar-greet">مرحبًا فضيلة الشيخ <b>${esc(state.account.display_name)}</b></div>`:''}<div class="topbar-date">${hijriShort(today)} <span class="date-greg"><span>·</span> ${gregorian(today)}</span> <span>·</span> <time class="topbar-clock" data-riyadh-clock dir="ltr">${riyadhClock()}</time></div><div class="rights-top rights-top-m">© ${RIGHTS}</div></div><div class="toolbar"><span class="rights-top rights-top-d">© ${RIGHTS}</span><button class="icon-button" data-action="refresh" title="تحديث" aria-label="تحديث">↻</button><button class="icon-button" data-action="open-settings" title="الإعدادات" aria-label="الإعدادات">⚙</button></div></header>
+ <div class="content">${state.booting?'<div class="card empty"><span class="load-spin">◌</span></div>':`<div class="section-head"><h2>الجلسات</h2><span class="hint">${esc(hijriLong(state.filterDate))}</span></div>${dayTabs()}${circuitChips()}<div class="cases-list">${casesList(list)}</div>`}${rightsFoot()}</div></main></div>${state.detailId?detailModal():''}${state.settingsOpen?settingsModal():''}${state.attachOpen?attachmentsModal():''}`;
 }
 function historyPanel(c){
  const h=state.history;
@@ -296,10 +298,10 @@ function settingsModal(){
  </section></div></div></div>`;
 }
 function authScreen(){
- return `<div class="choose-screen"><div class="choose-header"><span class="choose-emblem">▦</span><span>${APP_NAME}</span></div><div class="choose-card account-card"><h1>تسجيل الدخول</h1><form id="login-form"><label class="form-label" for="u">اسم الدخول</label><input class="input" name="username" id="u" autocomplete="username" dir="ltr" autocapitalize="none" spellcheck="false" required maxlength="31"><label class="form-label" for="p">رمز المرور</label><input class="input" type="password" name="password" id="p" autocomplete="current-password" dir="ltr" required maxlength="128"><p class="case-error" role="alert" hidden></p><button type="submit" class="btn btn-primary">دخول</button></form></div></div>`;
+ return `<div class="choose-screen"><div class="choose-header"><span class="choose-emblem">▦</span><span>${APP_NAME}</span></div><div class="choose-card account-card"><h1>تسجيل الدخول</h1><form id="login-form"><label class="form-label" for="u">اسم الدخول</label><input class="input" name="username" id="u" autocomplete="username" dir="ltr" autocapitalize="none" spellcheck="false" required maxlength="31"><label class="form-label" for="p">رمز المرور</label><input class="input" type="password" name="password" id="p" autocomplete="current-password" dir="ltr" required maxlength="128"><p class="case-error" role="alert" hidden></p><button type="submit" class="btn btn-primary">دخول</button></form></div>${rightsFoot()}</div>`;
 }
 function setupScreen(){
- return `<div class="choose-screen"><div class="choose-header"><span class="choose-emblem">▦</span><span>${APP_NAME}</span></div><div class="choose-card account-card"><h1>تجهيز الحساب</h1><p class="hint">اختر رمز المرور الذي ستدخل به. لا يظهر لأحد، ويُستعمل هذا الرابط مرة واحدة فقط.</p><form id="setup-form"><label class="form-label" for="p1">رمز المرور</label><input class="input" type="password" name="password" id="p1" autocomplete="new-password" dir="ltr" required minlength="6" maxlength="128"><label class="form-label" for="p2">تأكيد رمز المرور</label><input class="input" type="password" name="confirm" id="p2" autocomplete="new-password" dir="ltr" required minlength="6" maxlength="128"><p class="case-error" role="alert" hidden></p><button type="submit" class="btn btn-primary">حفظ والدخول</button></form></div></div>`;
+ return `<div class="choose-screen"><div class="choose-header"><span class="choose-emblem">▦</span><span>${APP_NAME}</span></div><div class="choose-card account-card"><h1>تجهيز الحساب</h1><p class="hint">اختر رمز المرور الذي ستدخل به. لا يظهر لأحد، ويُستعمل هذا الرابط مرة واحدة فقط.</p><form id="setup-form"><label class="form-label" for="p1">رمز المرور</label><input class="input" type="password" name="password" id="p1" autocomplete="new-password" dir="ltr" required minlength="6" maxlength="128"><label class="form-label" for="p2">تأكيد رمز المرور</label><input class="input" type="password" name="confirm" id="p2" autocomplete="new-password" dir="ltr" required minlength="6" maxlength="128"><p class="case-error" role="alert" hidden></p><button type="submit" class="btn btn-primary">حفظ والدخول</button></form></div>${rightsFoot()}</div>`;
 }
 const noAccountScreen=()=>`<div class="choose-screen"><div class="choose-card account-card"><h1>الحساب غير مفعّل</h1><p class="hint">هذا الحساب لا يملك مساحة في هذا الموقع.</p><button class="btn" data-action="logout">تسجيل الخروج</button></div></div>`;
 
