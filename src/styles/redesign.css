@@ -1,0 +1,173 @@
+/* ====================================================================
+   45/4 — التصميم الجديد (v2): أخضر الملعب + ليموني + برتقالي
+   ملف مستقل يُحمَّل بعد بقية الأنماط. للتراجع: احذف استيراده من main.tsx.
+   لا يغيّر ترتيب الأقسام ولا أي وظيفة — ألوان وخطوط وأشكال فقط.
+   ==================================================================== */
+
+:root {
+  --font-display: 'Thmanyah Sans', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+
+  --background: #F7F9F4;
+  --surface: #FFFFFF;
+  --surface-secondary: #EDF3E8;
+  --text: #10201A;
+  --text-muted: #5D6E65;
+  --border: #DEE7DA;
+  --primary: #0F6B4C;
+  --primary-bright: #16915F;
+  --accent: #F2643A;
+
+  --volt: #D4F04A;
+  --volt-ink: #10201A;
+  --card: var(--surface);
+  --teal: var(--primary);
+  --hero: #0F5C42;
+  --hero-2: #0B4A35;
+
+  --bg-2: #F1F5EC;
+  --cold-deep: #0B5039;
+  --cold-soft: rgba(15, 107, 76, .11);
+  --cold-ink: #0D5E43;
+  --sport-soft: rgba(22, 145, 95, .12);
+  --hot-deep: #D9522B;
+  --hot-soft: rgba(242, 100, 58, .12);
+  --hot-ink: #C24A25;
+  --danger-soft: rgba(242, 100, 58, .12);
+
+  --shadow-1: none;
+  --shadow-2: 0 18px 40px -30px rgba(16, 32, 26, .35);
+  --shadow-hot: 0 16px 32px -22px rgba(15, 107, 76, .45);
+
+  --r-lg: 20px;
+
+  --il-p: #0F6B4C;
+  --il-p2: #16915F;
+  --il-p3: #0B5039;
+  --il-t: #F2643A;
+  --il-m: #5D6E65;
+  --il-m2: #A9B8AE;
+  --il-g: #DEE7DA;
+  --il-g2: #8A9B91;
+  --il-floor: #EDF3E8;
+  --il-floor2: #F7F9F4;
+  --il-mat: #0F6B4C;
+  --il-screen: #16915F;
+  --il-water: #0F6B4C;
+  --il-water2: #16915F;
+}
+
+:root[data-theme='dark'] {
+  --background: #08110D;
+  --surface: #101B16;
+  --surface-secondary: #16241E;
+  --text: #EFF6F0;
+  --text-muted: #97AA9F;
+  --border: #23352C;
+  --primary: #2DB078;
+  --primary-bright: #3CC98C;
+  --accent: #FF7A50;
+
+  --volt: #D4F04A;
+  --volt-ink: #0B1712;
+  --hero: #0E5A40;
+  --hero-2: #0A4330;
+
+  --bg-2: var(--background);
+  --cold-deep: var(--primary);
+  --cold-soft: rgba(45, 176, 120, .15);
+  --cold-ink: #EFF6F0;
+  --sport-soft: rgba(60, 201, 140, .15);
+  --hot-deep: var(--accent);
+  --hot-soft: rgba(255, 122, 80, .15);
+  --hot-ink: #FFB49B;
+  --danger-soft: rgba(255, 122, 80, .15);
+
+  --shadow-1: none;
+  --shadow-2: 0 18px 40px -26px rgba(0, 0, 0, .8);
+  --shadow-hot: 0 16px 32px -20px rgba(45, 176, 120, .45);
+
+  --tile: #101B16;
+  --il-p: #2DB078;
+  --il-p2: #3CC98C;
+  --il-p3: #2DB078;
+  --il-t: #FF7A50;
+  --il-m: #97AA9F;
+  --il-m2: #23352C;
+  --il-g: #23352C;
+  --il-g2: #97AA9F;
+  --il-floor: #101B16;
+  --il-floor2: #08110D;
+  --il-mat: #2DB078;
+  --il-screen: #3CC98C;
+  --il-water: #2DB078;
+  --il-water2: #3CC98C;
+}
+
+/* ---------- الخطوط: عناوين عريضة بدل الخط المزخرف ---------- */
+h1, h2, h3, .card-title, .section-title { font-family: var(--font-display); font-weight: 900; letter-spacing: -.01em; }
+.card-title { font-size: 19px; }
+.section-title { font-size: 24px; }
+.eyebrow { font-weight: 700; letter-spacing: 0; color: var(--cold-ink); }
+.num { font-weight: 900; }
+
+/* ---------- البطاقات: مسطحة بلا ظلال ---------- */
+.card { box-shadow: none; border-color: var(--line); }
+.card-cold, .card-hot { border: 0; }
+
+/* ---------- الأزرار ---------- */
+.btn { border-radius: 16px; font-weight: 800; }
+.btn-primary { background: var(--cold); box-shadow: none; }
+.btn-primary:hover { background: var(--cold-deep); }
+.btn-teal { box-shadow: none; }
+.btn-onhero { background: var(--volt); color: var(--volt-ink); box-shadow: none; }
+
+/* ---------- واجهة الكوتش: لوح أخضر ممتد من أعلى الشاشة ---------- */
+.coach-hero {
+  margin: calc(-1 * (var(--safe-t) + 14px)) calc(-1 * var(--gutter)) 0;
+  padding: calc(var(--safe-t) + 14px) calc(var(--gutter) + 2px) 22px;
+  border: 0; border-radius: 0 0 32px 32px;
+  background: var(--hero);
+  color: #fff;
+  box-shadow: none;
+}
+:root[data-theme='dark'] .coach-hero { background: var(--hero); border: 0; }
+.coach-orb { display: none; }
+.coach-name { color: #fff; font-weight: 900; }
+.coach-name span { color: var(--volt); }
+.coach-date b { color: var(--volt); font-size: 15px; }
+.coach-date span { color: rgba(255, 255, 255, .78); }
+.coach-photo-wrap { border: 3px solid var(--volt); box-shadow: none; border-radius: 26px; background: var(--hero-2); }
+.coach-photo-placeholder { color: #fff; }
+.coach-photo-badge { background: var(--volt); color: var(--volt-ink); backdrop-filter: none; }
+.coach-sync { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .22); color: #fff; backdrop-filter: none; }
+.coach-sync.warn { background: var(--accent); border-color: transparent; color: #fff; }
+.coach-hero .icon-btn, .icon-btn.on-dark { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .22); color: #fff; }
+.coach-hero .logo-mark .l45 { color: #fff; }
+.coach-hero .logo-mark .lslash { color: var(--accent); }
+.coach-hero .logo-mark .l4 { color: var(--volt); }
+.coach-hero .icon-btn svg { color: #fff; }
+.gym-exit-chip { background: var(--accent); color: #fff; border-color: transparent; }
+
+/* ---------- تسجيل الحضور ---------- */
+.gym-checkin { background: var(--surface-2); border: 0; box-shadow: none; }
+.gym-checkin.active { background: var(--cold-soft); border: 0; }
+.gym-arrive-btn {
+  background: var(--volt); color: var(--volt-ink);
+  font-weight: 900; border-radius: 18px; box-shadow: none;
+}
+.gym-arrive-btn:disabled { opacity: .5; }
+.gym-checkin-kicker { color: var(--cold-ink); }
+.gym-checkin-dot { background: var(--accent); }
+.gym-checkin-dot::after { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+
+/* ---------- الفريق والتشجيع ---------- */
+.buddy-react-btn { background: var(--surface); border-color: var(--line); }
+.buddy-compose-send { background: var(--cold); border-color: var(--cold); color: #fff; }
+.buddy-compose input:focus { border-color: var(--cold); }
+
+/* ---------- الشريط السفلي ---------- */
+.nav { background: color-mix(in srgb, var(--surface) 92%, transparent); }
+.nav a[aria-current='page'] { color: var(--cold-ink); font-weight: 800; }
+.nav a .pill { background: color-mix(in srgb, var(--volt) 70%, transparent); }
+:root[data-theme='dark'] .nav a[aria-current='page'] { color: var(--volt); }
+:root[data-theme='dark'] .nav a .pill { background: rgba(212, 240, 74, .16); }

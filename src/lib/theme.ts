@@ -21,7 +21,7 @@ export function applyTheme(pref: ThemePref) {
   const el = document.documentElement;
   el.dataset.theme = dark ? 'dark' : 'light';
   const meta = document.querySelector('meta[name="theme-color"]:not([media])') ?? document.querySelector('meta[name="theme-color"]');
-  const color = dark ? '#050505' : '#F4F7F8';
+  const color = dark ? '#08110D' : '#F7F9F4';
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', color));
   document.documentElement.style.background = color;
   void meta;
