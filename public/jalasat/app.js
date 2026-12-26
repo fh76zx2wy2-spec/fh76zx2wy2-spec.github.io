@@ -81,8 +81,8 @@ function dayList(day=state.filterDate){
 function displayDays(){
  const today=todayRiyadh(),days=new Set([today]);
  for(const c of visibleCases())if(c.session_date>=today)days.add(c.session_date);
- let d=today;for(let i=0;i<7&&days.size<3;i++){d=addDays(d,1);if(![5,6].includes(new Date(`${d}T12:00:00Z`).getUTCDay()))days.add(d);}
- return [...days].sort().slice(0,10);
+ let d=today,n=0;for(let i=0;i<14&&n<6;i++){d=addDays(d,1);if(![5,6].includes(new Date(`${d}T12:00:00Z`).getUTCDay())){days.add(d);n++;}}
+ return [...days].sort().slice(0,7);
 }
 
 // ===== البيانات =====

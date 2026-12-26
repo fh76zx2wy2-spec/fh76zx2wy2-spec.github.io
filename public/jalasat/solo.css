@@ -21,3 +21,4 @@
 .topbar-greet{font-size:14px;color:#2f4a40;margin:2px 0 3px;line-height:1.5}.topbar-greet b{color:#087967;font-weight:700}[data-theme="dark"] .topbar-greet{color:#cfe2db}[data-theme="dark"] .topbar-greet b{color:#e3cd8b}@media(max-width:760px){.topbar-greet{font-size:13px}}
 .rights-top{font-size:11px;color:var(--muted);white-space:nowrap;margin-inline-end:6px}.rights-foot{text-align:center;font-size:12px;color:var(--muted);padding:28px 0 8px}@media(max-width:760px){.rights-top{font-size:10px}}
 .rights-top-m{display:none}@media(max-width:760px){.rights-top-d{display:none}.rights-top-m{display:block;margin-top:2px}}
+@media(min-width:761px){.solo-app .workday-tabs{grid-template-columns:repeat(7,minmax(0,1fr))}}
