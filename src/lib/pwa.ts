@@ -50,3 +50,33 @@ export function useInstall() {
     },
   };
 }
+
+/**
+ * التحديثات تظهر بدون الحاجة لإغلاق التطبيق مرتين:
+ * - عند الرجوع للتطبيق يُفحص وجود نسخة جديدة.
+ * - إذا وصلت نسخة جديدة يُعاد تحميل الصفحة مرة واحدة،
+ *   إلا أثناء جلسة تمرين جارية فيُؤجَّل لأول رجوع للتطبيق بعدها.
+ */
+export function initServiceWorkerRefresh() {
+  const sw = navigator.serviceWorker;
+  if (!sw) return;
+  const hadController = !!sw.controller;
+  let pending = false;
+  let reloaded = false;
+  const reload = () => {
+    if (reloaded) return;
+    reloaded = true;
+    window.location.reload();
+  };
+  const inLive = () => window.location.pathname.startsWith('/live');
+  sw.addEventListener('controllerchange', () => {
+    if (!hadController) return; // أول تثبيت: لا داعي لإعادة التحميل
+    if (inLive()) pending = true;
+    else reload();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    if (pending && !inLive()) { reload(); return; }
+    void sw.getRegistration().then((r) => r?.update()).catch(() => undefined);
+  });
+}
