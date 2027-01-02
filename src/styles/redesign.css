@@ -222,3 +222,7 @@ h1, h2, h3, .card-title, .section-title { font-family: var(--font-display); font
 .ex3d-bar .pp { min-width: 84px; min-height: 42px; border-radius: 999px; background: var(--cold); color: #fff; font-weight: 800; padding: 0 14px; }
 .ex3d-bar input { flex: 1; accent-color: var(--cold); height: 42px; }
 .ex3d-bar .sp { min-width: 54px; min-height: 42px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 800; direction: ltr; }
+
+.plan-tap { width: 100%; text-align: start; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.plan-tap:active { opacity: .7; }
+.tag-3d { background: var(--volt); color: var(--volt-ink); font-weight: 900; border: 0; }

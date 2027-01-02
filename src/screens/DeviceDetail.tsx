@@ -7,6 +7,8 @@ import { Illustration } from '../components/Illustration';
 import { setsRepsLabel } from '../lib/plan';
 import { ExerciseVideoGuide } from '../components/ExerciseVideoGuide';
 import { Icon } from '../components/Icon';
+import { Exercise3D } from '../components/Exercise3D';
+import { EX3D_IDS } from '../three/ids';
 
 export default function DeviceDetail() {
   const { id } = useParams();
@@ -16,9 +18,16 @@ export default function DeviceDetail() {
   if (!m) return <Navigate to="/devices" replace />;
   const usage = machineUsage(m.id);
   const alts = ALTERNATIVES[m.id] ?? [];
+  const has3d = EX3D_IDS.has(m.id);
   return (
     <div className="page stack">
       <PageHeader title={m.ar} sub={m.en} onBack={() => (window.history.length > 1 ? nav(-1) : nav('/devices'))} />
+      {has3d ? (
+        <section className="card">
+          <Exercise3D machine={m} />
+          {m.warn && <div className="note-box hot" style={{ marginTop: 12 }}><b>تنبيه:</b> {m.warn}</div>}
+        </section>
+      ) : (
       <div className="card pad-0">
         <Illustration id={m.illustration} className="mill" label={m.ar} />
         <div className="mcard-body">
@@ -26,8 +35,9 @@ export default function DeviceDetail() {
           <p style={{ fontWeight: 500 }}>{m.muscles}</p>
         </div>
       </div>
+      )}
 
-      <section className="card">
+      {!has3d && <section className="card">
         <div className="card-title" style={{ marginBottom: 10 }}>طريقة الاستخدام</div>
         <ol className="steps">
           {m.steps.map((s, i) => (
@@ -39,7 +49,7 @@ export default function DeviceDetail() {
             <b>تنبيه:</b> {m.warn}
           </div>
         )}
-      </section>
+      </section>}
 
       {(m.guideYoutubeId || m.guideYoutubeQuery) && (
         <button type="button" className="btn btn-primary btn-block" onClick={() => setGuide(true)}>

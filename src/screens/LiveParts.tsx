@@ -23,6 +23,7 @@ import { Clock, CheckMark, Sheet, Stepper } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { Illustration } from '../components/Illustration';
 import { ExerciseVideoGuide } from '../components/ExerciseVideoGuide';
+import { EX3D_IDS } from '../three/ids';
 import { RoutineList } from '../components/RoutineList';
 import { Ring } from '../components/Ring';
 import { beep, vibrate } from '../lib/feedback';
@@ -37,7 +38,7 @@ export type Upd = (fn: (l: LiveSession) => LiveSession) => void;
 const illId = (machineId: string) => MACHINES[machineId as MachineId]?.illustration ?? machineId;
 
 
-const hasGuide = (m?: { guideYoutubeId?: string; guideYoutubeQuery?: string } | null) => Boolean(m?.guideYoutubeId || m?.guideYoutubeQuery);
+const hasGuide = (m?: { id?: string; guideYoutubeId?: string; guideYoutubeQuery?: string } | null) => Boolean(m?.guideYoutubeId || m?.guideYoutubeQuery || (m?.id && EX3D_IDS.has(m.id)));
 
 /* ============================ مرحلة جهاز حديد ============================ */
 
@@ -203,7 +204,7 @@ export function ExerciseStage({
           )}
           {hasGuide(m) && (
             <button type="button" className="btn btn-ghost btn-block exercise-guide-btn" onClick={() => setGuideMachineId(stage.machineId)} style={{ marginTop: 12 }}>
-              <Icon name="play" /> طريقة استعمال الجهاز / أداء التمرين
+              <Icon name="play" /> {EX3D_IDS.has(stage.machineId) ? 'شرح ثلاثي الأبعاد للتمرين' : 'طريقة استعمال الجهاز / أداء التمرين'}
             </button>
           )}
         </section>

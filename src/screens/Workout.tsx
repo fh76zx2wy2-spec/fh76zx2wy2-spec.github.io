@@ -9,6 +9,8 @@ import { resolvePlan, setsRepsLabel } from '../lib/plan';
 import { Illustration } from '../components/Illustration';
 import { Icon } from '../components/Icon';
 import { Sheet } from '../components/ui';
+import { ExerciseVideoGuide } from '../components/ExerciseVideoGuide';
+import { EX3D_IDS } from '../three/ids';
 import { ExtraSheet, ShortSheet, dayIllustrations } from '../components/pickers';
 
 export default function Workout() {
@@ -16,6 +18,7 @@ export default function Workout() {
   const nav = useNavigate();
   const act = useStartActions(d);
   const [preview, setPreview] = useState<DayId | null>(null);
+  const [guideId, setGuideId] = useState<string | null>(null);
   const [shortOpen, setShortOpen] = useState(false);
   const [extraOpen, setExtraOpen] = useState(false);
   const live = d.db?.live;
@@ -104,6 +107,7 @@ export default function Workout() {
       </div>
 
       <p className="muted center" style={{ fontSize: 13 }}>{SAFETY_NOTE}</p>
+      <ExerciseVideoGuide machine={guideId ? MACHINES[guideId] : null} onClose={() => setGuideId(null)} />
 
       <Sheet
         open={!!plan}
@@ -146,15 +150,15 @@ export default function Workout() {
               {plan.exercises.map((e) => {
                 const pool = exercisePoolFor(e.machineId);
                 return (
-                  <div className="plan-row plan-choice-row" key={e.machineId}>
+                  <button type="button" className="plan-row plan-choice-row plan-tap" key={e.machineId} onClick={() => setGuideId(e.machineId)} aria-label={`شرح ${MACHINES[e.machineId].ar}`}>
                     <Illustration id={MACHINES[e.machineId].illustration} className="sm plan-ill" />
                     <div className="grow">
                       <div className="t">{pool?.label ?? MACHINES[e.machineId].ar}</div>
                       <div className="s">{pool ? `اختر 1 من ${pool.options.length} · المقترح: ${MACHINES[e.machineId].ar}` : MACHINES[e.machineId].ar}</div>
                       <div className="s">{plan.circuit ? `${plan.circuit.rounds} جولات × ${e.reps}` : setsRepsLabel(e)} · راحة {e.rest} ث</div>
                     </div>
-                    {pool && <span className="tag tag-cold">{pool.options.length} بدائل</span>}
-                  </div>
+                    {EX3D_IDS.has(e.machineId) ? <span className="tag tag-3d">3D</span> : pool && <span className="tag tag-cold">{pool.options.length} بدائل</span>}
+                  </button>
                 );
               })}
               <RoutineList kind="resistance" day={plan.day.id} />
