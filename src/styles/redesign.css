@@ -193,3 +193,32 @@ h1, h2, h3, .card-title, .section-title { font-family: var(--font-display); font
 .buddy-to-label { flex: none; font-size: 12.5px; font-weight: 800; color: var(--muted); }
 .buddy-to-chip { flex: none; min-height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font-weight: 700; font-size: 12.5px; color: var(--ink); }
 .buddy-to-chip.on { background: var(--cold); border-color: var(--cold); color: #fff; }
+
+/* ---------- الشرح ثلاثي الأبعاد ---------- */
+.ex3d { display: flex; flex-direction: column; gap: 12px; }
+.ex3d-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding-inline: 4px; }
+.ex3d-chips::-webkit-scrollbar { display: none; }
+.ex3d-chips button { flex: none; min-height: 38px; padding: 0 15px; border-radius: 999px; background: var(--surface-2); font-weight: 700; font-size: 13.5px; }
+.ex3d-chips button[aria-pressed='true'] { background: var(--cold); color: #fff; }
+.ex3d-stage { position: relative; aspect-ratio: 1 / 1.05; border-radius: 22px; overflow: hidden; background: radial-gradient(120% 90% at 50% 35%, var(--surface), var(--surface-2)); touch-action: none; }
+.ex3d-stage canvas { display: block; width: 100%; height: 100%; }
+.ex3d-load { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; }
+.ex3d-hint { position: absolute; inset: auto 0 12px; text-align: center; font-size: 12.5px; color: var(--muted); pointer-events: none; }
+.ex3d-bad { position: absolute; top: 12px; inset-inline-start: 12px; background: var(--accent); color: #fff; font-weight: 800; font-size: 12.5px; border-radius: 999px; padding: 4px 12px; }
+.ex3d-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--surface-2); border-radius: 16px; padding: 4px; }
+.ex3d-seg button { min-height: 42px; border-radius: 12px; font-weight: 800; }
+.ex3d-seg button[aria-pressed='true'] { background: var(--cold); color: #fff; }
+.ex3d-seg button.x[aria-pressed='true'] { background: var(--accent); }
+.ex3d-tips { list-style: none; margin: 0; padding: 0; }
+.ex3d-tips li { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.7; }
+.ex3d-tips li:last-child { border-bottom: 0; }
+.ex3d-tips b { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; background: var(--cold-soft); color: var(--cold-ink); margin-top: 2px; }
+.ex3d-tips.bad b { background: var(--hot-soft); color: var(--hot-ink); }
+.ex3d-tips li button { flex: 1; text-align: start; font-size: 15px; line-height: 1.7; padding: 0; min-height: 30px; }
+.ex3d-tips li.on { color: var(--hot-ink); font-weight: 800; }
+.ex3d-tips li.on b { background: var(--accent); color: #fff; }
+.ex3d-tips .ex3d-note { font-size: 13px; color: var(--muted); border: 0; }
+.ex3d-bar { display: flex; align-items: center; gap: 10px; background: var(--surface-2); border-radius: 18px; padding: 7px 9px; }
+.ex3d-bar .pp { min-width: 84px; min-height: 42px; border-radius: 999px; background: var(--cold); color: #fff; font-weight: 800; padding: 0 14px; }
+.ex3d-bar input { flex: 1; accent-color: var(--cold); height: 42px; }
+.ex3d-bar .sp { min-width: 54px; min-height: 42px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 800; direction: ltr; }
